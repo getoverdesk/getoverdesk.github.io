@@ -93,5 +93,5 @@ npm run build && npm run check
 3. In both, **submit the sitemap**: `https://getoverdesk.com/sitemap-index.xml`.
 4. In Search Console, run **URL inspection** on the home page and request indexing; check that the French pages appear under International targeting (hreflang) after a few days.
 5. Check the structured data with the Rich Results Test (https://search.google.com/test/rich-results) and https://validator.schema.org on the home, FAQ and download pages.
-6. **IndexNow** (Bing, Yandex and others) lets a site announce new or changed pages at once. It needs a key file at the site root: create a key at https://www.bing.com/indexnow, save it as `public/<key>.txt` containing the key, deploy, then send changed URLs with `curl "https://api.indexnow.org/indexnow?url=https://getoverdesk.com/download&key=<key>"`. Optional: the sitemap is enough for a site this size.
+6. **IndexNow** (Bing, Yandex and others): set up. The key file is `public/c86a0fb200a802f76bdbdb20d4b2003b.txt`; after each deploy (not the daily rebuild) the workflow sends every sitemap URL to api.indexnow.org.
 7. If the site moves to its own domain, change `SITE` in `src/config.ts` and `site` follows everywhere (canonical, hreflang, sitemap, robots, Open Graph, llms.txt).
