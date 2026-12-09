@@ -4,6 +4,18 @@ import sitemap from '@astrojs/sitemap';
 import { SITE } from './src/config.ts';
 import { PAGES, pageUrl } from './src/lib/pages.ts';
 import llms from './integrations/llms.mjs';
+import { execFileSync } from 'node:child_process';
+
+// Last change of a page: the newest commit touching its source or the shared parts
+// (layouts, components, data, lib). No git history: no lastmod.
+function lastmod(...paths) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...paths], { encoding: 'utf8' }).trim();
+    return out || undefined;
+  } catch { return undefined; }
+}
+const SHARED = ['src/layouts', 'src/components', 'src/data', 'src/lib', 'src/styles'];
+const source = (path) => 'src/pages/' + path.replace(/\.html$/, '.astro');
 
 // Sitemap entries: each page at its clean address (/features, /fr/), with its
 // other-language version and x-default (English). Keys drop any ".html" or trailing
@@ -17,7 +29,9 @@ for (const [slug, [en, fr]] of Object.entries(PAGES)) {
     { lang: 'fr', url: pageUrl(SITE, fr) },
     { lang: 'x-default', url: pageUrl(SITE, en) },
   ];
-  for (const path of [en, fr]) entries.set(key(pageUrl(SITE, path)), { url: pageUrl(SITE, path), links });
+  for (const path of [en, fr]) {
+    entries.set(key(pageUrl(SITE, path)), { url: pageUrl(SITE, path), links, lastmod: lastmod(source(path), ...SHARED) });
+  }
 }
 
 export default defineConfig({
