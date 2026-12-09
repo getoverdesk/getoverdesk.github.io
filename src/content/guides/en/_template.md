@@ -1,6 +1,6 @@
 ---
 # Example: copy this file to a new name (for example offline-latex-editor.md), which
-# becomes /guides/offline-latex-editor.html. Set "draft: false" when it is ready.
+# becomes /guides/offline-latex-editor. Set "draft: false" when it is ready.
 lang: en
 title: "Offline LaTeX editor: write without a connection"
 description: "How to write LaTeX with no internet connection: what has to be installed, what needs the network once, and how Overdesk keeps every compile on your computer."
@@ -14,7 +14,7 @@ draft: true
 
 ## A section heading
 
-A paragraph. Link to other pages with their address, for example [the FAQ](../faq.html).
+A paragraph. Link to other pages with their address, for example [the FAQ](../faq).
 
 - A point.
 - Another point.

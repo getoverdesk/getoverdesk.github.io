@@ -34,17 +34,20 @@ export const langIndex = (lang: Lang) => (lang === 'en' ? 0 : 1);
 export const pathOf = (slug: Slug, lang: Lang) => PAGES[slug][langIndex(lang)];
 export const rootOf = (path: string) => '../'.repeat(path.split('/').length - 1);
 
-/** Relative link between two site paths ("fr/x.html" -> "../y.html"). */
+/**
+ * Address of a page file as visitors see it: no ".html", and folders for index pages
+ * ("features.html" -> "features", "fr/index.html" -> "fr/", "index.html" -> "").
+ * GitHub Pages serves /features from features.html without a redirect.
+ */
+export const clean = (path: string) => path.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+
+/** Relative link between two site files, in clean form ("fr/x.html" -> "../y"). */
 export function rel(fromPath: string, toPath: string): string {
   const prefix = rootOf(fromPath);
-  let target = toPath;
-  if (target.endsWith('index.html')) {
-    target = target.slice(0, -'index.html'.length);
-    if (!target) return prefix || './';
-  }
+  const target = clean(toPath);
+  if (!target) return prefix || './';
   return prefix + target;
 }
 
-/** Absolute URL of a page ("fr/index.html" -> "<site>/fr/"). */
-export const pageUrl = (site: string, path: string) =>
-  site.replace(/\/?$/, '/') + (path.endsWith('index.html') ? path.slice(0, -'index.html'.length) : path);
+/** Absolute URL of a page file ("fr/index.html" -> "<site>/fr/", "features.html" -> "<site>/features"). */
+export const pageUrl = (site: string, path: string) => site.replace(/\/?$/, '/') + clean(path);

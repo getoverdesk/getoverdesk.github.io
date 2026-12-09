@@ -5,9 +5,9 @@ import { SITE } from './src/config.ts';
 import { PAGES, pageUrl } from './src/lib/pages.ts';
 import llms from './integrations/llms.mjs';
 
-// Sitemap entries: each page at its .html address, with its other-language version
-// and x-default (English). Keys are addresses without ".html" or trailing slash, the
-// form @astrojs/sitemap reports them in.
+// Sitemap entries: each page at its clean address (/features, /fr/), with its
+// other-language version and x-default (English). Keys drop any ".html" or trailing
+// slash, so they match however @astrojs/sitemap reports a page.
 const key = (u) => u.replace(/(index)?\.html$/, '').replace(/\/$/, '');
 const entries = new Map();
 for (const [slug, [en, fr]] of Object.entries(PAGES)) {
@@ -22,7 +22,8 @@ for (const [slug, [en, fr]] of Object.entries(PAGES)) {
 
 export default defineConfig({
   site: SITE,
-  // Pages keep their .html addresses: /features.html, /fr/fonctionnalites.html, /404.html.
+  // Files: features.html, fr/index.html, 404.html. Links use clean addresses (/features,
+  // /fr/): GitHub Pages serves /features from features.html with no redirect.
   build: { format: 'preserve' },
   trailingSlash: 'ignore',
   // Keep the HTML as written: line breaks between inline elements matter for spacing.
@@ -36,7 +37,7 @@ export default defineConfig({
       serialize: (item) => {
         // Guides (src/content/guides) are listed as they are; their hreflang is in the page.
         const entry = entries.get(key(item.url));
-        if (!entry) return /\/guides\//.test(item.url) ? { ...item, url: `${item.url.replace(/\/$/, '')}.html` } : item;
+        if (!entry) return { ...item, url: item.url.replace(/(\.html|\/)$/, '') };
         return { ...item, ...entry };
       },
     }),

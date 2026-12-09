@@ -1,6 +1,6 @@
 // Guides: long-form pages written in Markdown, in src/content/guides/en/ and fr/.
 // The file name is the address: src/content/guides/en/offline-latex-editor.md
-// becomes /guides/offline-latex-editor.html. Guides marked "draft: true" are not built
+// becomes /guides/offline-latex-editor. Guides marked "draft: true" are not built
 // (the _template.md files are drafts, kept as examples to copy).
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';

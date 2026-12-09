@@ -9,6 +9,7 @@ import Footer from '../components/Footer.astro';
 import { ui } from '../i18n/ui';
 import { TWITTER, VERIFICATION } from '../config';
 import { jsonLd, structuredData } from '../lib/seo';
+import { responsiveImages } from '../lib/images';
 import { BASE, OG_SHOTS, PAGES, frenchSpacing, pathOf, rootOf, url, type Lang, type PageSlug } from '../lib/site';
 
 interface Props {
@@ -44,7 +45,8 @@ const scriptSrcs = [
 ].map((s) => root + s);
 
 const rendered = await Astro.slots.render('default');
-const body = (fr ? frenchSpacing(rendered) : rendered).trim();
+// Screenshots get their smaller copies (srcset/sizes, see src/lib/images.ts).
+const body = responsiveImages((fr ? frenchSpacing(rendered) : rendered).trim(), slug);
 const notFound = slug === 'notfound';
 // Share image: the page's own (headline on it) or the site's.
 const h1 = (body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

@@ -20,8 +20,8 @@ import { release } from '../../lib/site';
 <div class="hero-cta">
 <DownloadButton lang="fr" />
 {release
-  ? <p class="note">Gratuit, sans compte. <ReleaseLine lang="fr" />.<br><a href="../fr/telechargement.html">Autres systèmes et fichiers</a></p>
-  : <p class="note">Gratuit, sans compte. La première version publique arrive bientôt.<br><a href="../fr/telechargement.html">Autres systèmes et fichiers</a></p>}
+  ? <p class="note">Gratuit, sans compte. <ReleaseLine lang="fr" />.<br><a href="telechargement">Autres systèmes et fichiers</a></p>
+  : <p class="note">Gratuit, sans compte. La première version publique arrive bientôt.<br><a href="telechargement">Autres systèmes et fichiers</a></p>}
 </div>
 </div>
 
@@ -88,19 +88,19 @@ import { release } from '../../lib/site';
 <p class="lead">Ce qui, dans une thèse, n’est pas la thèse : retrouver un projet, réparer une compilation, citer un article, lancer une commande.</p>
 </div>
 <div class="rows">
-<a class="row" href="../fr/fonctionnalites.html#dashboard"><h3 class="row-name"><span>Tableau de bord</span></h3><p>Chaque projet affiche sa première page, son nombre de pages et de mots, et le résultat de sa dernière compilation.</p><div class="row-thumb"><img src="../img/shots/thumb-dashboard.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
-<a class="row" href="../fr/fonctionnalites.html#problems"><h3 class="row-name"><span>Problèmes expliqués</span></h3><p>Quelle ligne a cassé, pourquoi, et quoi taper à la place. Des marques dans la gouttière, le journal brut à un clic.</p><div class="row-thumb"><img src="../img/shots/thumb-problems.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
-<a class="row" href="../fr/fonctionnalites.html#references"><h3 class="row-name"><span>Références depuis un DOI</span></h3><p>Collez un DOI ou un identifiant arXiv. La référence arrive dans votre <code>.bib</code> avec une clé propre, prête à citer.</p><div class="row-thumb"><img src="../img/shots/thumb-references.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
-<a class="row" href="../fr/fonctionnalites.html#palette"><h3 class="row-name"><span>Palette de commandes</span></h3><p><kbd>Ctrl</kbd> <kbd>K</kbd> pour toutes les actions, <kbd>Ctrl</kbd> <kbd>P</kbd> pour n’importe quel fichier, <kbd>Ctrl</kbd> <kbd>O</kbd> pour un autre projet.</p><div class="row-thumb"><img src="../img/shots/thumb-palette.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="fonctionnalites#dashboard"><h3 class="row-name"><span>Tableau de bord</span></h3><p>Chaque projet affiche sa première page, son nombre de pages et de mots, et le résultat de sa dernière compilation.</p><div class="row-thumb"><img src="../img/shots/thumb-dashboard.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="fonctionnalites#problems"><h3 class="row-name"><span>Problèmes expliqués</span></h3><p>Quelle ligne a cassé, pourquoi, et quoi taper à la place. Des marques dans la gouttière, le journal brut à un clic.</p><div class="row-thumb"><img src="../img/shots/thumb-problems.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="fonctionnalites#references"><h3 class="row-name"><span>Références depuis un DOI</span></h3><p>Collez un DOI ou un identifiant arXiv. La référence arrive dans votre <code>.bib</code> avec une clé propre, prête à citer.</p><div class="row-thumb"><img src="../img/shots/thumb-references.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="fonctionnalites#palette"><h3 class="row-name"><span>Palette de commandes</span></h3><p><kbd>Ctrl</kbd> <kbd>K</kbd> pour toutes les actions, <kbd>Ctrl</kbd> <kbd>P</kbd> pour n’importe quel fichier, <kbd>Ctrl</kbd> <kbd>O</kbd> pour un autre projet.</p><div class="row-thumb"><img src="../img/shots/thumb-palette.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
 </div>
 <div class="also">
 <span>Et aussi :</span>
-<a class="tag" href="../fr/fonctionnalites.html#spelling">Correcteur d’orthographe hors ligne</a>
-<a class="tag" href="../fr/fonctionnalites.html#editor">SyncTeX dans les deux sens</a>
-<a class="tag" href="../fr/fonctionnalites.html#editor">Mode Vim en option</a>
-<a class="tag" href="../fr/fonctionnalites.html#templates">Six modèles</a>
-<a class="tag" href="../fr/fonctionnalites.html#windows">Plusieurs fenêtres</a>
-<a class="tag" href="../fr/fonctionnalites.html#appearance">Interface en français ou en anglais</a>
+<a class="tag" href="fonctionnalites#spelling">Correcteur d’orthographe hors ligne</a>
+<a class="tag" href="fonctionnalites#editor">SyncTeX dans les deux sens</a>
+<a class="tag" href="fonctionnalites#editor">Mode Vim en option</a>
+<a class="tag" href="fonctionnalites#templates">Six modèles</a>
+<a class="tag" href="fonctionnalites#windows">Plusieurs fenêtres</a>
+<a class="tag" href="fonctionnalites#appearance">Interface en français ou en anglais</a>
 </div>
 </div>
 </section>
@@ -124,7 +124,7 @@ import { release } from '../../lib/site';
 <li><h3>Pas de compte</h3><p>Installez, puis écrivez. Aucune inscription, et aucun serveur à l’autre bout du fil.</p></li>
 <li><h3>Pas de télémétrie</h3><p>Overdesk ne garde aucune trace de la façon dont vous l’utilisez, et ne fait rien remonter.</p></li>
 <li><h3>GitHub, seulement si vous le voulez</h3><p>Activez la synchro, et le projet est copié en privé sur votre propre compte GitHub. Votre travail ne va nulle part ailleurs.</p></li>
-<li><a class="more" href="../fr/confidentialite.html">Ce qui passe par le réseau, précisément</a></li>
+<li><a class="more" href="confidentialite">Ce qui passe par le réseau, précisément</a></li>
 </ul>
 </div>
 </div>
@@ -140,7 +140,7 @@ import { release } from '../../lib/site';
 <li><strong>Les versions s’enregistrent seules</strong> après deux minutes sans frappe, après une compilation et à la fermeture du projet. Hors ligne, elles attendent leur tour.</li>
 <li><strong>Nommez la version</strong> envoyée à votre directeur de thèse, puis publiez son PDF.</li>
 </ul>
-<p class="go"><a class="more" href="../fr/synchronisation.html">Comment marchent la synchro et le travail à plusieurs</a></p>
+<p class="go"><a class="more" href="synchronisation">Comment marchent la synchro et le travail à plusieurs</a></p>
 </div>
 <div class="bleed">
 <img class="shot" src="../img/shots/detail-sync.webp" width="1600" height="1532" alt="Le fil Activité d’Overdesk : qui a modifié quel fichier, avec Voir et Annuler ce changement (interface en anglais)." loading="lazy" decoding="async">
@@ -155,8 +155,8 @@ import { release } from '../../lib/site';
 <p>Gratuit pour Windows, macOS et Linux. En français ou en anglais, selon votre système.</p>
 </div>
 <div class="close-ctas">
-<a class="btn btn-ink" href="../fr/telechargement.html">Télécharger Overdesk</a>
-<a class="btn btn-line" href="../fr/fonctionnalites.html">Toutes les fonctionnalités</a>
+<a class="btn btn-ink" href="telechargement">Télécharger Overdesk</a>
+<a class="btn btn-line" href="fonctionnalites">Toutes les fonctionnalités</a>
 </div>
 </div>
 </section>

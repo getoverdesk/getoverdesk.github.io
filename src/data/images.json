@@ -1,0 +1,120 @@
+{
+  "detail-dashboard": {
+    "width": 2400,
+    "height": 1267,
+    "widths": [
+      400,
+      800,
+      1400
+    ]
+  },
+  "detail-editor-dark": {
+    "width": 1400,
+    "height": 1065,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "detail-editor": {
+    "width": 1400,
+    "height": 1065,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "detail-palette": {
+    "width": 1400,
+    "height": 1065,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "detail-problems": {
+    "width": 1260,
+    "height": 1720,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "detail-references": {
+    "width": 1600,
+    "height": 1532,
+    "widths": [
+      400,
+      800,
+      1400
+    ]
+  },
+  "detail-sync": {
+    "width": 1600,
+    "height": 1532,
+    "widths": [
+      400,
+      800,
+      1400
+    ]
+  },
+  "editor-dark": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      400,
+      800,
+      1400
+    ]
+  },
+  "editor-light": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      400,
+      800,
+      1400
+    ]
+  },
+  "palette-light": {
+    "width": 2880,
+    "height": 1800,
+    "widths": [
+      400,
+      800,
+      1400
+    ]
+  },
+  "thumb-dashboard": {
+    "width": 840,
+    "height": 473,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "thumb-palette": {
+    "width": 840,
+    "height": 472,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "thumb-problems": {
+    "width": 840,
+    "height": 473,
+    "widths": [
+      400,
+      800
+    ]
+  },
+  "thumb-references": {
+    "width": 840,
+    "height": 472,
+    "widths": [
+      400,
+      800
+    ]
+  }
+}

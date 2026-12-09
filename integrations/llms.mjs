@@ -27,6 +27,8 @@ const SECTIONS = [
 ];
 const FULL = ['features.html', 'faq.html', 'privacy.html', 'download.html'];
 
+// Clean address of a page file ("fr/index.html" -> "fr/", "faq.html" -> "faq").
+const clean = (path) => path.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
 const decode = (s) =>
   s.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const meta = (html, name) => decode((html.match(new RegExp(`<meta name="${name}" content="([^"]*)"`)) || [])[1] || '');
@@ -108,7 +110,7 @@ export default function llms() {
           index.push(`## ${section}`, '');
           for (const path of paths) {
             const html = read(path);
-            index.push(`- [${title(html)}](${site}${path.replace(/index\.html$/, '')}): ${meta(html, 'description')}`);
+            index.push(`- [${title(html)}](${site}${clean(path)}): ${meta(html, 'description')}`);
           }
           index.push('');
         }
@@ -117,7 +119,7 @@ export default function llms() {
 
         const full = ['# Overdesk: full text', '', ...head];
         for (const path of FULL) {
-          full.push('---', '', `Source: ${site}${path}`, '', markdown(read(path), site + path), '');
+          full.push('---', '', `Source: ${site}${clean(path)}`, '', markdown(read(path), site + clean(path)), '');
         }
         writeFileSync(new URL('llms-full.txt', dir), full.join('\n'));
       },

@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "release": "node scripts/release.mjs",
     "og": "node scripts/og.mjs",
+    "images": "node scripts/images.mjs",
     "check": "node scripts/check-site.mjs"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "lighthouse": "13.7.0",
-    "playwright-core": "1.65.2"
+    "playwright-core": "1.65.2",
+    "sharp": "0.35.6"
   }
 }

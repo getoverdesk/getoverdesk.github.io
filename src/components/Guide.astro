@@ -7,6 +7,7 @@ interface Props { entry: CollectionEntry<'guides'> }
 const { entry } = Astro.props;
 const { lang, title, description, headline, lead, translation, updated } = entry.data;
 const name = (id: string) => id.split('/').pop()!;
+// File in dist/ (served without the .html).
 const pathFor = (l: string, file: string) => `${l === 'fr' ? 'fr/' : ''}guides/${file}.html`;
 const path = pathFor(lang, name(entry.id));
 // The translation counts only if it exists and is published.

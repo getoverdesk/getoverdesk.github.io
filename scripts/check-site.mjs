@@ -4,14 +4,15 @@
 //    Open Graph and X card tags, share images (absolute https, present in dist/, 1200x630);
 //  - structured data: valid JSON, and the fields Google documents as required for
 //    FAQPage, SoftwareApplication, BreadcrumbList and Organization;
-//  - internal links and #anchors, and that each page links to every other page of its language.
+//  - internal links and #anchors (clean addresses, never .html), and that each page links
+//    to every other page of its language.
 //
 //   npm run build && npm run check
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../src/config.ts';
-import { PAGES } from '../src/lib/pages.ts';
+import { PAGES, clean } from '../src/lib/pages.ts';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const BASE = SITE.replace(/\/?$/, '/');
@@ -34,12 +35,14 @@ function walk(dir) {
 const files = walk(DIST).filter((f) => f.endsWith('.html')).map((f) => relative(DIST, f)).sort();
 const pages = Object.fromEntries(files.map((f) => [f, readFileSync(join(DIST, f), 'utf8')]));
 
-// Path in dist/ for an absolute URL of this site.
+// File in dist/ for an absolute URL of this site. Pages have clean addresses:
+// /features is features.html, /fr/ is fr/index.html (as GitHub Pages serves them).
 function distPath(url) {
   if (!url.startsWith(BASE)) return null;
-  let p = decodeURIComponent(url.slice(BASE.length).split('#')[0].split('?')[0]);
-  if (p === '' || p.endsWith('/')) p += 'index.html';
-  return p;
+  const p = decodeURIComponent(url.slice(BASE.length).split('#')[0].split('?')[0]);
+  if (p === '' || p.endsWith('/')) return p + 'index.html';
+  if (/\.[a-z0-9]+$/i.test(p)) return p;
+  return p + '.html';
 }
 function pngSize(path) {
   const b = readFileSync(path);
@@ -155,7 +158,8 @@ for (const [file, html] of Object.entries(pages)) {
 let checked = 0;
 for (const [file, html] of Object.entries(pages)) {
   const base = (html.match(/<base href="([^"]*)"/) || [])[1];
-  const from = new URL(base ?? file, BASE);
+  // Relative links resolve from the address the page is served at (/faq, /fr/).
+  const from = new URL(base ?? clean(file), BASE);
   const refs = [...html.matchAll(/\s(?:href|src|srcset)="([^"]*)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(' ')[0]));
   const targets = new Set();
   for (const ref of refs) {
@@ -163,6 +167,8 @@ for (const [file, html] of Object.entries(pages)) {
     const u = new URL(ref, from);
     if (u.origin !== new URL(BASE).origin) continue;
     checked++;
+    // Links to pages use the clean address, never ".html" (the 404 page is the exception).
+    if (/\.html$/.test(u.pathname) && !u.pathname.endsWith('/404.html')) fail(file, `link ends in .html: ${ref}`);
     const path = distPath(u.href.split('#')[0]);
     if (!existsSync(join(DIST, path))) { fail(file, `broken link ${ref}`); continue; }
     targets.add(path);
