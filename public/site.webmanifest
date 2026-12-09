@@ -9,8 +9,8 @@
   "theme_color": "#FFFFFF",
   "background_color": "#FFFFFF",
   "icons": [
-    { "src": "/img/overdesk-favicon-adaptive.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/img/overdesk-favicon-halo.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/img/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
-    { "src": "/img/overdesk-favicon-ink-32.png", "type": "image/png", "sizes": "32x32" }
+    { "src": "/img/overdesk-favicon-halo-32.png", "type": "image/png", "sizes": "32x32" }
   ]
 }
