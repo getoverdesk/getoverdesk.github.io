@@ -1,7 +1,7 @@
 // Site-wide settings. Changing the address of the site is a one-line change here.
 
 /** Public address of the site, without a trailing slash. */
-export const SITE = 'https://getoverdesk.github.io';
+export const SITE = 'https://getoverdesk.com';
 
 /**
  * Search engine verification (see README, "SEO checklist after deploy").

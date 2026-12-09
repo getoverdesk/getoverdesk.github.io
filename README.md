@@ -1,6 +1,6 @@
 # Overdesk website
 
-The site at https://getoverdesk.github.io, built with [Astro](https://astro.build) as plain static HTML. English pages sit at the root, French pages under `fr/`.
+The site at https://getoverdesk.com (served by GitHub Pages from the repository `getoverdesk/getoverdesk.github.io`), built with [Astro](https://astro.build) as plain static HTML. English pages sit at the root, French pages under `fr/`.
 
 ## Edit the text
 
@@ -15,6 +15,8 @@ The site at https://getoverdesk.github.io, built with [Astro](https://astro.buil
 Each page's title should stay under 60 characters and its description between 140 and 160: they are what search results show.
 
 **Screenshots**: put them in `public/img/shots/` and write a plain `<img src="img/shots/name.webp" width="…" height="…" alt="…">`. Then run `npm run images`: it makes 400, 800 and 1400 px copies in `public/img/shots/w/`, and the build offers them to smaller screens (srcset and sizes, in `src/lib/images.ts`).
+
+**Address**: the site address is `SITE` in `src/config.ts`; canonicals, language links, share tags, the sitemap, robots.txt, llms.txt and structured data all follow it. `public/CNAME` holds the custom domain for GitHub Pages; change both together.
 
 Shared parts live in `src/components/` (header, footer, language switch, download button, installer rows, KaTeX formula) and `src/layouts/Page.astro` (the `<head>` and page frame). Styles, scripts, fonts and images are in `public/` and are copied as they are.
 
@@ -86,10 +88,10 @@ npm run build && npm run check
 
 ### SEO checklist after deploy
 
-1. **Google Search Console** (https://search.google.com/search-console): add a URL-prefix property for `https://getoverdesk.github.io/`. Choose the HTML tag method, paste the `content` value into `VERIFICATION.google` in `src/config.ts`, push, wait for the deploy, then click Verify.
+1. **Google Search Console** (https://search.google.com/search-console): add a URL-prefix property for `https://getoverdesk.com/` (or a Domain property for `getoverdesk.com`, checked with a DNS TXT record). Choose the HTML tag method, paste the `content` value into `VERIFICATION.google` in `src/config.ts`, push, wait for the deploy, then click Verify.
 2. **Bing Webmaster Tools** (https://www.bing.com/webmasters): add the site, choose the meta tag method, paste the value into `VERIFICATION.bing`, push, then verify. (Bing can also import the site from Search Console.)
-3. In both, **submit the sitemap**: `https://getoverdesk.github.io/sitemap-index.xml`.
+3. In both, **submit the sitemap**: `https://getoverdesk.com/sitemap-index.xml`.
 4. In Search Console, run **URL inspection** on the home page and request indexing; check that the French pages appear under International targeting (hreflang) after a few days.
 5. Check the structured data with the Rich Results Test (https://search.google.com/test/rich-results) and https://validator.schema.org on the home, FAQ and download pages.
-6. **IndexNow** (Bing, Yandex and others) lets a site announce new or changed pages at once. It needs a key file at the site root: create a key at https://www.bing.com/indexnow, save it as `public/<key>.txt` containing the key, deploy, then send changed URLs with `curl "https://api.indexnow.org/indexnow?url=https://getoverdesk.github.io/download&key=<key>"`. Optional: the sitemap is enough for a site this size.
+6. **IndexNow** (Bing, Yandex and others) lets a site announce new or changed pages at once. It needs a key file at the site root: create a key at https://www.bing.com/indexnow, save it as `public/<key>.txt` containing the key, deploy, then send changed URLs with `curl "https://api.indexnow.org/indexnow?url=https://getoverdesk.com/download&key=<key>"`. Optional: the sitemap is enough for a site this size.
 7. If the site moves to its own domain, change `SITE` in `src/config.ts` and `site` follows everywhere (canonical, hreflang, sitemap, robots, Open Graph, llms.txt).
