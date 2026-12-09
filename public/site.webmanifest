@@ -11,6 +11,8 @@
   "icons": [
     { "src": "/img/overdesk-favicon-tile.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/img/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/img/overdesk-favicon-tile-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/img/overdesk-favicon-tile-512.png", "type": "image/png", "sizes": "512x512" },
     { "src": "/img/overdesk-favicon-tile-32.png", "type": "image/png", "sizes": "32x32" }
   ]
 }
