@@ -1,0 +1,37 @@
+---
+// The list of published guides of one language (/guides, /fr/guides).
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { rel, pathOf, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const path = pathOf('guides', lang);
+const guides = (await getCollection('guides', (g) => g.data.lang === lang && !g.data.draft))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, lang));
+const target = (id: string) => `${fr ? 'fr/' : ''}guides/${id.split('/').pop()}.html`;
+---
+<Page
+  lang={lang}
+  slug="guides"
+  title={fr ? 'Guides LaTeX : thèse, erreurs, bibliographie, hors ligne' : 'LaTeX guides: thesis, errors, bibliography, offline'}
+  description={fr
+    ? 'Des guides pratiques pour écrire en LaTeX sur votre ordinateur : thèse, erreurs de compilation, bibliographie DOI et arXiv, travail hors ligne et sauvegarde.'
+    : 'Practical guides to writing LaTeX on your own computer: a thesis, compile errors, a DOI and arXiv bibliography, working offline, and backing up your projects.'}
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">{fr ? 'Guides' : 'Guides'}</h1>
+<p class="lead">{fr ? 'Écrire en LaTeX sur votre ordinateur, étape par étape.' : 'Writing LaTeX on your own computer, step by step.'}</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t">
+<div class="wrap">
+<ul class="guide-list">
+{guides.map((g) => <li><a href={rel(path, target(g.id))}><h2>{g.data.title}</h2><p>{g.data.description}</p></a></li>)}
+</ul>
+</div>
+</section>
+</Page>

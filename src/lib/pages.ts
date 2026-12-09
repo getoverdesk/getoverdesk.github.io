@@ -2,7 +2,7 @@
 // the sitemap and llms.txt. Plain data only: astro.config.mjs imports it too.
 
 export type Lang = 'en' | 'fr';
-export type Slug = 'home' | 'features' | 'sync' | 'download' | 'changelog' | 'privacy' | 'faq' | 'notfound';
+export type Slug = 'home' | 'features' | 'sync' | 'download' | 'changelog' | 'privacy' | 'faq' | 'guides' | 'notfound';
 /** A page of the list above, or a guide (src/content/guides). */
 export type PageSlug = Slug | 'guide';
 
@@ -15,6 +15,7 @@ export const PAGES: Record<Slug, [string, string]> = {
   changelog: ['changelog.html', 'fr/nouveautes.html'],
   privacy: ['privacy.html', 'fr/confidentialite.html'],
   faq: ['faq.html', 'fr/faq.html'],
+  guides: ['guides/index.html', 'fr/guides/index.html'],
   // Served by GitHub Pages for any missing path: links resolve from the root (<base href="/">).
   notfound: ['404.html', 'fr/index.html'],
 };

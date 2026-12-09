@@ -41,7 +41,7 @@ export const ui: Record<Lang, UI> = {
     footTag: 'A LaTeX editor that runs on your own computer. Free for Windows, macOS and Linux.',
     footCols: [
       ['Product', [['features', 'Features'], ['sync', 'Sync and collaboration'], ['download', 'Download'], ['changelog', 'Changelog']]],
-      ['Help', [['faq', 'FAQ'], ['privacy', 'Privacy']]],
+      ['Help', [['faq', 'FAQ'], ['guides', 'Guides'], ['privacy', 'Privacy']]],
     ],
     contact: 'Contact',
     source: 'Releases on GitHub',
@@ -50,7 +50,7 @@ export const ui: Record<Lang, UI> = {
     ogImageAlt: 'Overdesk. Write the math, see it typeset.',
     downloadButton: 'Download Overdesk',
     watchButton: 'Watch on GitHub',
-    crumbs: { home: 'Home', features: 'Features', sync: 'Sync and collaboration', download: 'Download', changelog: 'Changelog', privacy: 'Privacy', faq: 'FAQ' },
+    crumbs: { home: 'Home', features: 'Features', sync: 'Sync and collaboration', download: 'Download', changelog: 'Changelog', privacy: 'Privacy', faq: 'FAQ', guides: 'Guides' },
   },
   fr: {
     skip: 'Aller au contenu',
@@ -65,7 +65,7 @@ export const ui: Record<Lang, UI> = {
     footTag: 'Un éditeur LaTeX qui tourne sur votre ordinateur. Gratuit pour Windows, macOS et Linux.',
     footCols: [
       ['Produit', [['features', 'Fonctionnalités'], ['sync', 'Synchro et travail à plusieurs'], ['download', 'Télécharger'], ['changelog', 'Nouveautés']]],
-      ['Aide', [['faq', 'FAQ'], ['privacy', 'Confidentialité']]],
+      ['Aide', [['faq', 'FAQ'], ['guides', 'Guides'], ['privacy', 'Confidentialité']]],
     ],
     contact: 'Contact',
     source: 'Versions sur GitHub',
@@ -74,7 +74,7 @@ export const ui: Record<Lang, UI> = {
     ogImageAlt: 'Overdesk : écrivez la formule, voyez-la composée.',
     downloadButton: 'Télécharger Overdesk',
     watchButton: 'Suivre sur GitHub',
-    crumbs: { home: 'Accueil', features: 'Fonctionnalités', sync: 'Synchro et travail à plusieurs', download: 'Télécharger', changelog: 'Nouveautés', privacy: 'Confidentialité', faq: 'FAQ' },
+    crumbs: { home: 'Accueil', features: 'Fonctionnalités', sync: 'Synchro et travail à plusieurs', download: 'Télécharger', changelog: 'Nouveautés', privacy: 'Confidentialité', faq: 'FAQ', guides: 'Guides' },
   },
 };
 
