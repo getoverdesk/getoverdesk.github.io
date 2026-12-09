@@ -13,7 +13,7 @@ window.OVERDESK_CONFIG = {
   // (src/lib/site.ts and scripts/release.mjs) reads this line too: rebuild after a change.
   repo: 'getoverdesk/overdesk',
   social: {
-    bluesky: 'https://bsky.app/profile/getoverdesk.bsky.social',
+    bluesky: 'https://bsky.app/profile/getoverdesk.com',
     mastodon: 'https://fediscience.org/@getoverdesk',
     x: 'https://x.com/getoverdesk',
     linkedin: 'https://www.linkedin.com/company/getoverdesk',
