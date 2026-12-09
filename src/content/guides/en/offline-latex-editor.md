@@ -41,7 +41,7 @@ You do not need to understand any of this to benefit from it. Just do this once 
 3. If you plan to use a package you have never used (a new class, a TikZ library), add it to a scratch file and compile now.
 4. Disconnect. Write and compile as much as you like.
 
-If you start a project from one of the [six templates](../features), compile it once while online for the same reason: that first build is what fetches the packages.
+If you start a project from one of the [templates](../features), compile it once while online for the same reason: that first build is what fetches the packages.
 
 ## What still works, and what waits
 

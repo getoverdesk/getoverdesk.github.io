@@ -16,7 +16,7 @@ Pour écrire sa thèse en LaTeX sur son ordinateur, il faut trois choses : un do
 
 Regardez d’abord si votre université fournit une classe de thèse. Si oui, utilisez-la : marges, page de titre et interligne sont alors réglés pour vous. Sinon, commencez simple.
 
-La fenêtre Nouveau projet d’Overdesk propose six modèles, en français et en anglais : Vide, Article, Rapport ou mémoire, Présentation (Beamer), CV et Lettre. Choisissez Rapport ou mémoire, indiquez l’auteur, la langue du document, le format du papier et la taille du texte, et vous obtenez un projet qui compile dès le premier jour. La langue du document choisit le texte du modèle et l’option de `babel`, et un projet garde sa langue une fois créé.
+La fenêtre Nouveau projet d’Overdesk propose six modèles, en français et en anglais : Vide, Article, Rapport ou mémoire, Présentation (Beamer), CV et Lettre. Choisissez Rapport ou mémoire, indiquez l’auteur, la langue du document, le format du papier et la taille du texte, et vous obtenez un projet qui compile dès le premier jour. La langue du document choisit le texte du modèle et l’option de `babel`, et un projet garde sa langue une fois créé. La galerie de modèles propose aussi un modèle de thèse.
 
 ## Découper le manuscrit en fichiers
 

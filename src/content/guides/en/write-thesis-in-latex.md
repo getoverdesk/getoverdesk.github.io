@@ -16,7 +16,7 @@ To write a thesis in LaTeX on your own computer, you need three things: a projec
 
 Check first whether your university provides a thesis class. If it does, use it: formatting rules (margins, title page, line spacing) are then handled for you. If it does not, begin with something simple.
 
-Overdesk's New project dialog offers six templates, in English and French: Blank, Article, Report or thesis, Presentation (Beamer), CV and Letter. Choose Report or thesis, set the author, the document language, the paper size and the text size, and you get a project that compiles on day one. The document language picks the template text and the `babel` option, and a project keeps its language once created.
+Overdesk's New project dialog offers six templates, in English and French: Blank, Article, Report or thesis, Presentation (Beamer), CV and Letter. Choose Report or thesis, set the author, the document language, the paper size and the text size, and you get a project that compiles on day one. The document language picks the template text and the `babel` option, and a project keeps its language once created. The template gallery also has a thesis template.
 
 ## Split the thesis into files
 

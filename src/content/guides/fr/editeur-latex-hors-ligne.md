@@ -41,7 +41,7 @@ Inutile de comprendre le mécanisme pour en profiter. Une fois par type de docum
 3. Si vous comptez utiliser un paquet nouveau (une autre classe, une bibliothèque TikZ), mettez-le dans un fichier d’essai et compilez maintenant.
 4. Déconnectez-vous. Écrivez et compilez autant que vous voulez.
 
-Si vous partez d’un des [six modèles](../fonctionnalites), compilez-le une fois en ligne pour la même raison : cette première compilation télécharge les paquets.
+Si vous partez d’un des [modèles](../fonctionnalites), compilez-le une fois en ligne pour la même raison : cette première compilation télécharge les paquets.
 
 ## Ce qui marche, et ce qui attend
 
