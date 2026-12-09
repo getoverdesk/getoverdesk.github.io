@@ -67,8 +67,8 @@ const ld = jsonLd(structuredData({ lang, slug, path, pair, title, description, b
 {VERIFICATION.google && <Fragment><meta name="google-site-verification" content={VERIFICATION.google}>{'\n'}</Fragment>}{VERIFICATION.bing && <Fragment><meta name="msvalidate.01" content={VERIFICATION.bing}>{'\n'}</Fragment>}<link rel="canonical" href={url(path)}>
 {!notFound && pair && <Fragment><link rel="alternate" hreflang="en" href={enUrl}>
 <link rel="alternate" hreflang="fr" href={frUrl}>
-<link rel="alternate" hreflang="x-default" href={enUrl}>{'\n'}</Fragment>}<link rel="icon" type="image/svg+xml" href={`${root}img/overdesk-favicon-halo.svg`}>
-<link rel="icon" type="image/png" sizes="32x32" href={`${root}img/overdesk-favicon-halo-32.png`}>
+<link rel="alternate" hreflang="x-default" href={enUrl}>{'\n'}</Fragment>}<link rel="icon" type="image/svg+xml" href={`${root}img/overdesk-favicon-tile.svg`}>
+<link rel="icon" type="image/png" sizes="32x32" href={`${root}img/overdesk-favicon-tile-32.png`}>
 <link rel="alternate icon" href={`${root}img/favicon.ico`}>
 <link rel="apple-touch-icon" href={`${root}img/apple-touch-icon.png`}>
 <link rel="manifest" href={`${root}site.webmanifest`}>
