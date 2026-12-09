@@ -255,7 +255,8 @@ a.tag:hover{background:var(--mist-2)}
 
 /* Features page: sticky index + long sections */
 .feat-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;align-items:start}
-.toc{position:sticky;top:108px;font-size:.9375rem}
+/* margin-bottom: keeps the index off the next band when it reaches the end of the page */
+.toc{position:sticky;top:108px;font-size:.9375rem;margin-bottom:clamp(56px,6vw,88px)}
 .toc a{display:block;padding:7px 12px;margin-left:-12px;border-radius:var(--r-sm);text-decoration:none;color:var(--graphite);font-weight:550}
 .toc a:hover{color:var(--ink);background:var(--mist)}
 .toc a.is-on{color:var(--ink);background:var(--marker)}
@@ -368,7 +369,7 @@ a.tag:hover{background:var(--mist-2)}
 .qa .a li{position:relative;padding-left:20px;margin-top:6px}
 .qa .a li::before{content:"";position:absolute;left:0;top:.66em;width:7px;height:7px;border-radius:2px;background:var(--ink)}
 .qa .a a{color:var(--ink)}
-.faq-aside{position:sticky;top:108px}
+.faq-aside{position:sticky;top:108px;margin-bottom:clamp(56px,6vw,88px)}
 .faq-aside .callout h2{font-size:1.25rem;margin-bottom:8px;letter-spacing:-.02em}
 .faq-aside .callout a{color:var(--ink);font-weight:600}
 @media (max-width:900px){.faq-layout{grid-template-columns:1fr}.faq-aside{position:static}.qa .a{padding-right:0}}
