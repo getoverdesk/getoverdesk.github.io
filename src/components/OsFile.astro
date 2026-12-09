@@ -1,0 +1,12 @@
+---
+// One installer in the download page list: <OsFile lang="en" kind="exe" name="Installer" ext=".exe">64-bit, recommended</OsFile>
+// With a release it links to the file and shows its size. Before the first public release
+// it is listed without a link or size.
+import { assetSize, assetUrl, release, type AssetKind, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; kind: AssetKind; name: string; ext: string }
+const { lang, kind, name, ext } = Astro.props;
+---
+{release
+  ? <a class="os-file" data-asset={kind} href={assetUrl(release, kind)}><div><strong>{name}</strong><span><slot /><span class="size"><span data-size={kind}>{assetSize(release, kind, lang)}</span></span></span></div><span class="ext">{ext}</span></a>
+  : <div class="os-file"><div><strong>{name}</strong><span><slot /></span></div><span class="ext">{ext}</span></div>}

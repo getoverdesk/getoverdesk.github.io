@@ -1,0 +1,28 @@
+---
+import { EMAILS, ui } from '../i18n/ui';
+import { PAGES, RELEASES, langIndex, rel, rootOf, type Lang, type PageSlug } from '../lib/site';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props { lang: Lang; slug: PageSlug; path: string }
+const { lang, path } = Astro.props;
+const t = ui[lang];
+const i = langIndex(lang);
+const root = rootOf(path);
+---
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<img src={`${root}img/overdesk-logo-ink.svg`} width="165" height="40" alt="Overdesk" loading="lazy" decoding="async">
+<p>{t.footTag}</p>
+</div>
+{t.footCols.map(([head, items]) => <div class="foot-col"><h2>{head}</h2><ul>{items.map(([s, label]) => <li><a href={rel(path, PAGES[s][i])}>{label}</a></li>)}</ul></div>)}
+<div class="foot-col"><h2>{t.contact}</h2><ul><li><a data-email="contact" href={`mailto:${EMAILS.contact}`}>{EMAILS.contact}</a></li><li><a data-email="support" href={`mailto:${EMAILS.support}`}>{EMAILS.support}</a></li><li><a href={RELEASES}>{t.source}</a></li></ul></div>
+</div>
+<div class="foot-base">
+<ul class="social" id="social" hidden></ul>
+<LangSwitch lang={lang} path={path} altPath={PAGES.home[1 - i]} variant="foot" />
+<p class="foot-copy">© 2026 Overdesk</p>
+</div>
+</div>
+</footer>

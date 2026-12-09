@@ -1,0 +1,11 @@
+---
+// /guides/<file>.html for each English guide in src/content/guides/en/.
+import { getCollection } from 'astro:content';
+import Guide from '../../components/Guide.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', (g) => g.data.lang === 'en' && !g.data.draft);
+  return guides.map((entry) => ({ params: { slug: entry.id.split('/').pop() }, props: { entry } }));
+}
+---
+<Guide entry={Astro.props.entry} />

@@ -1,0 +1,128 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page
+  lang="en"
+  slug="sync"
+  title="Sync and co-authors in Overdesk, through your own GitHub"
+  description="Keep each Overdesk project in a private repository on your own GitHub account, open it on your other computers and write it with co-authors, no merge dialog."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">Write together, from your own GitHub.</h1>
+<p class="lead">Without an account, Overdesk stays entirely on your computer. With a free GitHub account, each project can live in its own private repository: you find it on your other computers, and your co-authors write in it with you.</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t" aria-labelledby="h-steps">
+<div class="wrap">
+<h2 class="sr" id="h-steps">Three steps to sync a project</h2>
+<ol class="steps">
+<li><h3>Connect GitHub</h3><p>In Settings › Projects and sync. Overdesk shows a code to enter on github.com, so no password goes through it. The connection is kept in your system’s keychain, never in a file.</p></li>
+<li><h3>Put a project on GitHub</h3><p>Click <strong>On this computer</strong> in the status bar. Overdesk creates a private repository named after the project and sends it there. A project that already has its own repository is used as it is.</p></li>
+<li><h3>Invite a co-author</h3><p>Type their GitHub username. Their Overdesk finds the project, and they join it from the home view. The Co-authors list shows who works on it.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="h-arrive">
+<div class="wrap split">
+<div>
+<h2 class="h-lg" id="h-arrive">Changes from others just arrive.</h2>
+<p class="lead">There is no merge dialog to answer and nothing to approve. Overdesk tells you who changed what, and lets you take any change back.</p>
+<ul class="points one">
+<li><strong>Announced by name</strong>, with the file and the number of lines. From four people on, a single message sums it up.</li>
+<li><strong>View</strong> shows the change word by word, file by file.</li>
+<li><strong>Undo this change</strong> puts the text back as it was, without moving your cursor, and <strong>Restore</strong> brings it back.</li>
+<li><strong>Text written by someone else</strong> stays lightly highlighted for ten minutes. Hover it to see who and when.</li>
+<li><strong>The Activity feed</strong> lists who changed what, newest first, with filters by person and by assignment.</li>
+</ul>
+</div>
+<div class="bleed">
+<img class="shot" src="img/shots/detail-sync.webp" width="1600" height="1532" alt="The Activity feed: changes by You, Jane Doe and Marie Curie, with marked versions, View and Undo this change." loading="lazy" decoding="async">
+</div>
+</div>
+</section>
+
+<section class="sec mist" aria-labelledby="h-conflict">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-conflict">Nobody’s text gets overwritten.</h2>
+<p class="lead">When the same lines changed on both sides, your text stays in the editor and in the file. The other version is kept whole, right beside it, and a message says so. Never any <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> marks in your files.</p>
+</div>
+<div class="files">
+<div class="file">
+<div class="file-name"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>chapters/results.tex</div>
+<pre>We observe a sharp transition
+at <b>$d = 4$, as predicted by</b>
+<b>the Kesten–Stigum bound.</b></pre>
+<p class="file-cap">Your text, untouched</p>
+</div>
+<div class="file">
+<div class="file-name"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>chapters/results (version from Marie 14-05).tex</div>
+<pre>We observe a sharp transition
+at <b>$d \approx 4$, slightly above</b>
+<b>the Kesten–Stigum bound.</b></pre>
+<p class="file-cap">Marie’s version, kept beside it</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="h-versions">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-versions">Versions save themselves.</h2>
+<p class="lead">Even at 2 a.m. before a deadline, there is nothing to remember. Offline, versions are counted in the status bar and go out when the network is back, project closed or not.</p>
+</div>
+<div class="cols">
+<div>
+<h3>When a version is saved</h3>
+<p>After two minutes without typing, after a successful compile (at most one every five minutes), when you close the project, or whenever you choose <strong>Save a version</strong> (<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>S</kbd>) with a message of your own.</p>
+</div>
+<div>
+<h3>When changes come in</h3>
+<p>Overdesk checks for news about every thirty seconds, and when the project opens. A change received in an open file is merged into the text without moving your cursor, and <kbd>Ctrl</kbd> <kbd>Z</kbd> undoes it like a keystroke. The PDF recompiles.</p>
+</div>
+<div>
+<h3>Name a version</h3>
+<p>Give a name to the state you send out: “ICML submission”, “Supervisor’s comments”. Marked versions show up in Activity, for every co-author.</p>
+</div>
+<div>
+<h3>Publish it</h3>
+<p>Attach the version’s PDF to the project, private to your co-authors by default. If you explicitly agree, a public link lets anyone read the PDF in a browser, phones included. <strong>Withdraw publication</strong> removes it.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec-tight ink" aria-labelledby="h-also">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-also">Tools for the shared draft.</h2>
+<p class="lead">Who owns which chapter, and what is still left to fix.</p>
+</div>
+<ul class="pillars cols-3">
+<li><h3>Assign to…</h3><p>Give a file, a folder or a chapter to someone. Their name shows next to it, in the file tree and in the outline.</p></li>
+<li><h3>To-do notes</h3><p>Short notes attached to a file, visible above the editor to everyone, to tick, edit or delete.</p></li>
+<li><h3>Get my projects</h3><p>On another computer, list the Overdesk projects of your GitHub account and get a copy of any of them.</p></li>
+<li><h3>Import from GitHub</h3><p>Bring in any online project of your account, made with Overdesk or not. Nothing is sent back when you import it.</p></li>
+<li><h3>Large files</h3><p>A warning above 50 MB. Above 100 MB, GitHub’s limit, a file stays on this computer only.</p></li>
+<li><h3>Disconnect any time</h3><p>Overdesk forgets the connection on this computer. Projects stay here and on GitHub, and sync resumes when you reconnect.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="sec-tight close" aria-labelledby="h-close">
+<div class="wrap close-row">
+<div>
+<h2 class="h-xl" id="h-close">Sync stays off until you say so.</h2>
+<p>Overdesk works fully without GitHub. Sync one project and keep the rest local.</p>
+</div>
+<div class="close-ctas">
+<a class="btn btn-ink" href="download.html">Download Overdesk</a>
+<a class="btn btn-line" href="privacy.html">Read the privacy page</a>
+</div>
+</div>
+</section>
+</Page>

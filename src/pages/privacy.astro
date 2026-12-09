@@ -1,0 +1,56 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page
+  lang="en"
+  slug="privacy"
+  title="Privacy: what Overdesk sends, and where"
+  description="Overdesk keeps your projects in plain folders on your computer, has no telemetry, and sends nothing anywhere except to your own GitHub when you turn on sync."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">Your files stay put.</h1>
+<p class="lead">Overdesk is a program installed on your computer. It has no account system, no server of its own, and no way to see what you write.</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t" aria-label="Three facts">
+<div class="wrap">
+<ul class="promise">
+<li><h2>Plain folders</h2><p>A project is a folder on your disk, with your <code>.tex</code>, <code>.bib</code> and image files. Open it, copy it or back it up with any tool.</p></li>
+<li><h2>No telemetry</h2><p>Overdesk keeps no record of how you use it, and sends nothing about you anywhere.</p></li>
+<li><h2>GitHub, only if you ask</h2><p>Your files never leave your computer, except to your own GitHub account once you turn sync on.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="sec-tight" aria-labelledby="h-net">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-net">When Overdesk uses the network.</h2>
+<p class="lead">The complete list. Anything not here stays on your computer.</p>
+</div>
+<ul class="net">
+<li><h3>LaTeX packages</h3><p>The first time a document needs a package, the built-in engine downloads it once, then keeps it for offline work.</p><p class="to">Package archive of the engine</p></li>
+<li><h3>DOI and arXiv lookups</h3><p>Only when you add a reference from a DOI or an arXiv ID. The identifier you typed is sent to fetch the reference.</p><p class="to">DOI and arXiv services</p></li>
+<li><h3>Update check</h3><p>Overdesk asks whether a newer version exists, shortly after launch and then every few hours. It never installs one without you.</p><p class="to">GitHub</p></li>
+<li><h3>GitHub sync</h3><p>Only when you connect your account. Your projects go to private repositories on your own account. Sign-in uses a code on github.com, and the connection is kept in your system’s keychain.</p><p class="to">Your GitHub account</p></li>
+</ul>
+</div>
+</section>
+
+<section class="sec-tight mist" aria-labelledby="h-more">
+<div class="wrap cols">
+<div>
+<h2 class="h-md" id="h-more">What stays on this computer</h2>
+<p class="gap-s">Even with sync on, some things never leave: tags, the archive and the trash, the compiled PDF and build files, and the link between a project and its repository. They live in the project’s hidden <code>.overdesk</code> folder.</p>
+<p>A public link to a PDF only exists if you publish one yourself, after ticking an explicit consent box, and you can withdraw it.</p>
+</div>
+<div>
+<h2 class="h-md">This website</h2>
+<p class="gap-s">No cookies, no analytics, no fonts or scripts from other sites. Pages ask api.github.com whether a newer version is out, and the changelog lists releases from there. That is the only request made to another site.</p>
+<p>Questions about privacy or security: <a data-email="security" href="mailto:security@getoverdesk.com">security@getoverdesk.com</a>.</p>
+</div>
+</div>
+</section>
+</Page>

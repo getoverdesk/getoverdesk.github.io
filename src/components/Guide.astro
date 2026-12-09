@@ -1,0 +1,33 @@
+---
+// One guide page (src/content/guides), framed like the other pages.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Page from '../layouts/Page.astro';
+
+interface Props { entry: CollectionEntry<'guides'> }
+const { entry } = Astro.props;
+const { lang, title, description, headline, lead, translation, updated } = entry.data;
+const name = (id: string) => id.split('/').pop()!;
+const pathFor = (l: string, file: string) => `${l === 'fr' ? 'fr/' : ''}guides/${file}.html`;
+const path = pathFor(lang, name(entry.id));
+// The translation counts only if it exists and is published.
+const other = lang === 'en' ? 'fr' : 'en';
+const twin = translation ? (await getCollection('guides')).find((g) => g.id === `${other}/${translation}`) : undefined;
+const altPath = twin && !twin.data.draft ? pathFor(other, translation!) : undefined;
+const { Content } = await render(entry);
+---
+<Page lang={lang} slug="guide" title={title} description={description} guide={{ path, altPath, name: headline.replace(/\.$/, ''), updated }}>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">{headline}</h1>
+<p class="lead">{lead}</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t">
+<div class="wrap">
+<div class="prose">
+<Content />
+</div>
+</div>
+</section>
+</Page>

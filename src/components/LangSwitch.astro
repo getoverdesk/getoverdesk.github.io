@@ -1,0 +1,17 @@
+---
+// Link to the same page in the other language (altPath). Three shapes: the header pill,
+// the line in the mobile menu, and the footer line (which goes to the other home page).
+import { ui } from '../i18n/ui';
+import { rel, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; path: string; altPath: string; variant: 'top' | 'menu' | 'foot' }
+const { lang, path, altPath, variant } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'fr' : 'en';
+const href = rel(path, altPath);
+---
+{variant === 'top'
+  ? <a class="lang" href={href} hreflang={other} lang={other} title={t.otherLangLabel}><span class="sr">{t.otherLang}</span><span aria-hidden="true">{t.otherLangShort}</span></a>
+  : variant === 'menu'
+    ? <li><a href={href} hreflang={other}>{t.otherLang}</a></li>
+    : <p class="foot-lang"><a href={href} hreflang={other}>{t.otherLang}</a></p>}

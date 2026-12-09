@@ -1,0 +1,84 @@
+---
+import Page from '../../layouts/Page.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import ReleaseLine from '../../components/ReleaseLine.astro';
+import OsFile from '../../components/OsFile.astro';
+import { RELEASES, REPO, release } from '../../lib/site';
+---
+<Page
+  lang="fr"
+  slug="download"
+  title="Télécharger Overdesk pour Windows, macOS ou Linux"
+  description="Téléchargez Overdesk, l’éditeur LaTeX gratuit au moteur TeX intégré : installateur pour Windows, application universelle pour macOS, AppImage, .deb et .rpm."
+>
+<section class="page-head">
+<div class="wrap dl-hero">
+<div>
+<h1 class="h-xl">Télécharger Overdesk.</h1>
+<p class="lead">Gratuit, sans compte. Le moteur TeX est livré avec l’application : aucune distribution à installer avant.</p>
+</div>
+<div class="actions">
+<DownloadButton lang="fr" here />
+{release
+  ? <p class="small muted"><ReleaseLine lang="fr" />. <a href={RELEASES}>Toutes les versions</a></p>
+  : <p class="small muted">La première version publique arrive bientôt. Suivez <a href={RELEASES}>{REPO}</a> sur GitHub pour savoir quand elle sort.</p>}
+</div>
+</div>
+</section>
+
+<section class="sec-tight flush-t" id="files" aria-labelledby="h-files">
+<div class="wrap">
+<h2 class="sr" id="h-files">Les fichiers pour chaque système</h2>
+<div class="os-list">
+<div class="os" data-os="windows">
+<div><h2>Windows</h2><p class="here">Votre système</p></div>
+<div class="os-files">
+<OsFile lang="fr" kind="exe" name="Installateur" ext=".exe">64 bits, conseillé</OsFile>
+<OsFile lang="fr" kind="msi" name="Paquet Windows Installer" ext=".msi">64 bits, pour les installations gérées</OsFile>
+</div>
+</div>
+<div class="os" data-os="mac">
+<div><h2>macOS</h2><p class="here">Votre système</p></div>
+<div class="os-files">
+<OsFile lang="fr" kind="dmg" name="Image disque" ext=".dmg">Une seule application universelle, Intel et Apple silicon</OsFile>
+</div>
+</div>
+<div class="os" data-os="linux">
+<div><h2>Linux</h2><p class="here">Votre système</p></div>
+<div class="os-files">
+<OsFile lang="fr" kind="appimage" name="AppImage" ext=".AppImage">64 bits, pour la plupart des distributions</OsFile>
+<OsFile lang="fr" kind="deb" name="Paquet Debian" ext=".deb">Debian, Ubuntu et dérivées</OsFile>
+<OsFile lang="fr" kind="rpm" name="Paquet RPM" ext=".rpm">Fedora : <code>sudo dnf install ./Overdesk-*.rpm</code></OsFile>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec-tight mist" aria-labelledby="h-after">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-after">Après l’installation.</h2>
+<p class="lead">Un court écran Premiers pas règle votre nom, le dossier des projets et le thème, vérifie le moteur LaTeX, et propose un projet d’exemple.</p>
+</div>
+<div class="cols">
+<div>
+<h3>La première compilation demande du réseau</h3>
+<p>La première fois qu’un document compile, Overdesk télécharge les paquets LaTeX dont il a besoin. Ils sont gardés : les compilations suivantes marchent hors ligne.</p>
+</div>
+<div>
+<h3>Des mises à jour jamais imposées</h3>
+<p>Overdesk cherche une version plus récente peu après le lancement, puis toutes les quelques heures, et depuis Aide › Rechercher une mise à jour. Il la propose dans un bandeau discret, vérifie sa signature, et l’installe quand vous choisissez Redémarrer.</p>
+</div>
+<div>
+<h3>Bibliographies sous Linux</h3>
+<p>biber a besoin de deux bibliothèques système que certaines distributions récentes n’installent pas. Si une bibliographie ne compile pas, Overdesk le dit et donne la commande à lancer.</p>
+</div>
+<div>
+<h3>Français ou anglais</h3>
+<p>L’interface suit la langue de votre système. Changez-la quand vous voulez dans Réglages › Apparence.</p>
+</div>
+</div>
+</div>
+</section>
+</Page>

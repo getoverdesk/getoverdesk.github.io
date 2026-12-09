@@ -1,0 +1,56 @@
+---
+import Page from '../../layouts/Page.astro';
+---
+<Page
+  lang="fr"
+  slug="privacy"
+  title="Confidentialité : ce qu’Overdesk envoie, et où"
+  description="Overdesk garde vos projets dans de simples dossiers sur votre ordinateur, sans télémétrie, et n’envoie rien, sauf à votre GitHub si vous activez la synchro."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">Vos fichiers, chez vous.</h1>
+<p class="lead">Overdesk est un programme installé sur votre ordinateur. Il n’a ni système de comptes, ni serveur à lui, ni aucun moyen de voir ce que vous écrivez.</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t" aria-label="Trois faits">
+<div class="wrap">
+<ul class="promise">
+<li><h2>De simples dossiers</h2><p>Un projet est un dossier sur votre disque, avec vos fichiers <code>.tex</code>, <code>.bib</code> et vos images. Ouvrez-le, copiez-le ou sauvegardez-le avec l’outil de votre choix.</p></li>
+<li><h2>Pas de télémétrie</h2><p>Overdesk ne garde aucune trace de la façon dont vous l’utilisez, et n’envoie rien sur vous à personne.</p></li>
+<li><h2>GitHub, si vous le voulez</h2><p>Vos fichiers ne quittent jamais votre ordinateur, sauf vers votre propre compte GitHub une fois la synchro activée.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="sec-tight" aria-labelledby="h-net">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-net">Quand Overdesk utilise le réseau.</h2>
+<p class="lead">La liste complète. Tout ce qui n’y figure pas reste sur votre ordinateur.</p>
+</div>
+<ul class="net">
+<li><h3>Paquets LaTeX</h3><p>La première fois qu’un document a besoin d’un paquet, le moteur intégré le télécharge une fois, puis le garde pour travailler hors ligne.</p><p class="to">Archive de paquets du moteur</p></li>
+<li><h3>Recherche par DOI ou arXiv</h3><p>Seulement quand vous ajoutez une référence depuis un DOI ou un identifiant arXiv. L’identifiant tapé est envoyé pour récupérer la référence.</p><p class="to">Services DOI et arXiv</p></li>
+<li><h3>Mises à jour</h3><p>Overdesk demande si une version plus récente existe, peu après le lancement puis toutes les quelques heures. Il n’en installe jamais sans vous.</p><p class="to">GitHub</p></li>
+<li><h3>Synchro GitHub</h3><p>Seulement quand vous connectez votre compte. Vos projets sont gardés en privé sur votre propre compte. La connexion se fait avec un code sur github.com, et elle est gardée dans le trousseau de votre système.</p><p class="to">Votre compte GitHub</p></li>
+</ul>
+</div>
+</section>
+
+<section class="sec-tight mist" aria-labelledby="h-more">
+<div class="wrap cols">
+<div>
+<h2 class="h-md" id="h-more">Ce qui reste sur cet ordinateur</h2>
+<p class="gap-s">Même avec la synchro, certaines choses ne partent jamais : les tags, les archives et la corbeille, le PDF compilé et les fichiers de compilation, et le lien entre un projet et sa copie sur GitHub. Elles vivent dans le dossier caché <code>.overdesk</code> du projet.</p>
+<p>Un lien public vers un PDF n’existe que si vous le publiez vous-même, après avoir coché une case de consentement explicite, et vous pouvez le retirer.</p>
+</div>
+<div>
+<h2 class="h-md">Ce site</h2>
+<p class="gap-s">Pas de cookies, pas de mesure d’audience, ni polices ni scripts venus d’autres sites. Les pages demandent à api.github.com si une version plus récente est sortie, et la page Nouveautés y lit la liste des versions. C’est la seule requête faite à un autre site.</p>
+<p>Questions de confidentialité ou de sécurité : <a data-email="security" href="mailto:security@getoverdesk.com">security@getoverdesk.com</a>.</p>
+</div>
+</div>
+</section>
+</Page>

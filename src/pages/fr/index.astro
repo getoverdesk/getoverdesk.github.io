@@ -1,0 +1,163 @@
+---
+import Page from '../../layouts/Page.astro';
+import Tex from '../../components/Tex.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import ReleaseLine from '../../components/ReleaseLine.astro';
+import { release } from '../../lib/site';
+---
+<Page
+  lang="fr"
+  slug="home"
+  title="Overdesk : l’éditeur LaTeX gratuit qui marche hors ligne"
+  description="Éditeur LaTeX gratuit pour Windows, macOS et Linux, moteur TeX inclus. Le PDF se recompile quand vous marquez une pause ; vos projets restent sur votre disque."
+  scripts={["katex", "playground.js"]}
+>
+<section class="hero">
+<div class="wrap">
+<h1 class="display fr"><span>Écrivez la formule.</span> <span>Voyez-la composée.</span></h1>
+<div class="hero-foot">
+<p class="lead">Overdesk est un éditeur LaTeX gratuit pour Windows, macOS et Linux. Arrêtez de taper un instant, et le PDF se recompile. Chaque projet est un dossier ordinaire sur votre disque.</p>
+<div class="hero-cta">
+<DownloadButton lang="fr" />
+{release
+  ? <p class="note">Gratuit, sans compte. <ReleaseLine lang="fr" />.<br><a href="../fr/telechargement.html">Autres systèmes et fichiers</a></p>
+  : <p class="note">Gratuit, sans compte. La première version publique arrive bientôt.<br><a href="../fr/telechargement.html">Autres systèmes et fichiers</a></p>}
+</div>
+</div>
+
+<div class="pg-wrap" data-pg>
+<figure class="pg">
+<div class="pg-src">
+<div class="pg-tabs"><span class="pg-tab">chapitre-2.tex</span></div>
+<div class="pg-code">
+<div class="pg-line"><span class="ln">41</span><code><span class="k">\begin</span>{"{equation}"}</code></div>
+<div class="pg-line pg-edit"><span class="ln">42</span><label class="sr" for="pg-input">Formule LaTeX à composer</label><textarea id="pg-input" class="pg-input" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" data-pg-input>{String.raw`\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}`}</textarea></div>
+<div class="pg-line"><span class="ln">43</span><code><span class="k">\end</span>{"{equation}"}</code></div>
+</div>
+<div class="pg-status"><span class="pg-state" data-pg-state data-ok="Composé" data-wait="En attente d’un LaTeX valide">Composé</span><span>Modifiez la ligne 42</span></div>
+</div>
+<div class="pg-out">
+<div class="pg-tabs"><span class="pg-tab">chapitre-2.pdf</span></div>
+<div class="pg-sheet">
+<div class="pg-eq">
+<div class="pg-math" data-pg-math aria-live="polite"><span class="pg-mark"><Tex display tex="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}" /></span></div>
+<span class="pg-num">(2.4)</span>
+</div>
+</div>
+<p class="pg-err" data-pg-err></p>
+</div>
+<figcaption class="sr">Un petit éditeur LaTeX : modifiez la formule de la ligne 42, et la page de droite la compose.</figcaption>
+</figure>
+<div class="pg-try" role="group" aria-label="Exemples de formules">
+<span>Une autre formule :</span>
+<button class="chip" type="button" aria-pressed="true" data-tex="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}">Intégrale de Gauss</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="e^{i\pi} + 1 = 0">Identité d’Euler</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}">Théorème de Bayes</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}">Problème de Bâle</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="\hat{f}(\xi) = \int_{\mathbb{R}} f(x)\, e^{-2\pi i x \xi}\,dx">Transformée de Fourier</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="\det\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = ad - bc">Un déterminant</button>
+</div>
+<p class="pg-note">Cet aperçu tourne dans votre navigateur. L’application, elle, compile tout le document, préambule compris, avec un vrai moteur TeX.</p>
+</div>
+</div>
+</section>
+
+<section class="sec flush" aria-labelledby="h-app">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-xl" id="h-app">Du PDF à la ligne, en un double-clic.</h2>
+<p class="lead">Le code à gauche, le PDF à droite. Double-cliquez sur un mot du PDF, et le curseur se place sur sa ligne. Ctrl-clic dans le code pour le trajet inverse.</p>
+</div>
+</div>
+<div class="stage">
+<div class="wrap">
+<picture><source media="(max-width:700px)" srcset="../img/shots/detail-editor.webp" width="1400" height="1065"><img class="shot" src="../img/shots/editor-light.webp" width="2880" height="1800" alt="La fenêtre de projet d’Overdesk, avec le code LaTeX à gauche et le PDF compilé à droite." loading="lazy" decoding="async"></picture>
+<ul class="facts">
+<li><h3>TeX est déjà dedans</h3><p>Aucune distribution à installer, aucun <code>.sty</code> introuvable. Les paquets arrivent à la première compilation, puis restent disponibles hors ligne.</p></li>
+<li><h3>Les erreurs en clair</h3><p>« Undefined control sequence » devient « Commande inconnue : \beign », et un seul clic remet <code>\begin</code> à sa place.</p></li>
+<li><h3>Bibliographies avec biber</h3><p>biber est fourni pour biblatex. Les <code>\cite</code> se complètent depuis vos fichiers <code>.bib</code>, et un DOI collé devient une entrée.</p></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec-tight" aria-labelledby="h-more">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-more">Les à-côtés de la rédaction.</h2>
+<p class="lead">Ce qui, dans une thèse, n’est pas la thèse : retrouver un projet, réparer une compilation, citer un article, lancer une commande.</p>
+</div>
+<div class="rows">
+<a class="row" href="../fr/fonctionnalites.html#dashboard"><h3 class="row-name"><span>Tableau de bord</span></h3><p>Chaque projet affiche sa première page, son nombre de pages et de mots, et le résultat de sa dernière compilation.</p><div class="row-thumb"><img src="../img/shots/thumb-dashboard.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="../fr/fonctionnalites.html#problems"><h3 class="row-name"><span>Problèmes expliqués</span></h3><p>Quelle ligne a cassé, pourquoi, et quoi taper à la place. Des marques dans la gouttière, le journal brut à un clic.</p><div class="row-thumb"><img src="../img/shots/thumb-problems.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="../fr/fonctionnalites.html#references"><h3 class="row-name"><span>Références depuis un DOI</span></h3><p>Collez un DOI ou un identifiant arXiv. La référence arrive dans votre <code>.bib</code> avec une clé propre, prête à citer.</p><div class="row-thumb"><img src="../img/shots/thumb-references.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="../fr/fonctionnalites.html#palette"><h3 class="row-name"><span>Palette de commandes</span></h3><p><kbd>Ctrl</kbd> <kbd>K</kbd> pour toutes les actions, <kbd>Ctrl</kbd> <kbd>P</kbd> pour n’importe quel fichier, <kbd>Ctrl</kbd> <kbd>O</kbd> pour un autre projet.</p><div class="row-thumb"><img src="../img/shots/thumb-palette.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+</div>
+<div class="also">
+<span>Et aussi :</span>
+<a class="tag" href="../fr/fonctionnalites.html#spelling">Correcteur d’orthographe hors ligne</a>
+<a class="tag" href="../fr/fonctionnalites.html#editor">SyncTeX dans les deux sens</a>
+<a class="tag" href="../fr/fonctionnalites.html#editor">Mode Vim en option</a>
+<a class="tag" href="../fr/fonctionnalites.html#templates">Six modèles</a>
+<a class="tag" href="../fr/fonctionnalites.html#windows">Plusieurs fenêtres</a>
+<a class="tag" href="../fr/fonctionnalites.html#appearance">Interface en français ou en anglais</a>
+</div>
+</div>
+</section>
+
+<section class="sec ink" aria-labelledby="h-yours">
+<div class="wrap ink-grid">
+<div>
+<h2 class="h-xl" id="h-yours">Votre travail reste sur votre disque.</h2>
+<p class="lead gap-t">Un projet est un dossier ordinaire : votre outil de sauvegarde sait déjà quoi en faire. Overdesk y ajoute seulement un dossier caché, pour ses propres notes.</p>
+<ul class="tree" aria-label="Un dossier de projet">
+<li class="d"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v8.4H1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Thèse</li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="hl">main.tex</span></li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v8.4H1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>chapitres</li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v8.4H1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>figures</li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>references.bib</li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v8.4H1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>.overdesk</li>
+</ul>
+</div>
+<div>
+<ul class="pillars">
+<li><h3>Pas de compte</h3><p>Installez, puis écrivez. Aucune inscription, et aucun serveur à l’autre bout du fil.</p></li>
+<li><h3>Pas de télémétrie</h3><p>Overdesk ne garde aucune trace de la façon dont vous l’utilisez, et ne fait rien remonter.</p></li>
+<li><h3>GitHub, seulement si vous le voulez</h3><p>Activez la synchro, et le projet est copié en privé sur votre propre compte GitHub. Votre travail ne va nulle part ailleurs.</p></li>
+<li><a class="more" href="../fr/confidentialite.html">Ce qui passe par le réseau, précisément</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="h-sync">
+<div class="wrap split">
+<div>
+<h2 class="h-lg" id="h-sync">Écrivez à plusieurs, avec votre propre GitHub.</h2>
+<p class="lead">Chaque projet peut être gardé en privé sur votre compte GitHub. Les modifications de vos co-auteurs arrivent seules, signées de leur nom, et chacune peut être annulée.</p>
+<ul class="points one">
+<li><strong>Votre texte n’est jamais écrasé.</strong> Si les mêmes lignes ont changé des deux côtés, le vôtre reste, et l’autre version est gardée à côté, dans son propre fichier.</li>
+<li><strong>Les versions s’enregistrent seules</strong> après deux minutes sans frappe, après une compilation et à la fermeture du projet. Hors ligne, elles attendent leur tour.</li>
+<li><strong>Nommez la version</strong> envoyée à votre directeur de thèse, puis publiez son PDF.</li>
+</ul>
+<p class="go"><a class="more" href="../fr/synchronisation.html">Comment marchent la synchro et le travail à plusieurs</a></p>
+</div>
+<div class="bleed">
+<img class="shot" src="../img/shots/detail-sync.webp" width="1600" height="1532" alt="Le fil Activité d’Overdesk : qui a modifié quel fichier, avec Voir et Annuler ce changement (interface en anglais)." loading="lazy" decoding="async">
+</div>
+</div>
+</section>
+
+<section class="sec-tight close" aria-labelledby="h-close">
+<div class="wrap close-row">
+<div>
+<h2 class="h-xl" id="h-close">Votre prochain chapitre, sur votre ordinateur.</h2>
+<p>Gratuit pour Windows, macOS et Linux. En français ou en anglais, selon votre système.</p>
+</div>
+<div class="close-ctas">
+<a class="btn btn-ink" href="../fr/telechargement.html">Télécharger Overdesk</a>
+<a class="btn btn-line" href="../fr/fonctionnalites.html">Toutes les fonctionnalités</a>
+</div>
+</div>
+</section>
+</Page>

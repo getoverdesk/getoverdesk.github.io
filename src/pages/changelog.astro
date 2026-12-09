@@ -1,0 +1,44 @@
+---
+import Page from '../layouts/Page.astro';
+import { RELEASES, release } from '../lib/site';
+---
+<Page
+  lang="en"
+  slug="changelog"
+  title="What’s new in Overdesk: every release, newest first"
+  description="Every Overdesk release, newest first: new features, changes and fixes. Overdesk tells you when a new version is out, and installs it only when you choose to."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">What’s new.</h1>
+<p class="lead">Every Overdesk release, newest first. Overdesk tells you when a new version is out, and installs it when you choose.</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t">
+<div class="wrap">
+<div class="log" data-changelog>
+<article class="release">
+<div><h2 class="release-tag">v0.3.0</h2></div>
+<div class="release-body">
+<ul>
+<li><strong>Mark a version</strong>: give a name to the state of the document you send out (“ICML submission”, “Supervisor’s comments”…). Marked versions show up in Activity, for every co-author.</li>
+<li><strong>Publish a version</strong>: the version’s PDF is attached to the project, private by default, for co-authors only. If you explicitly agree, a public link lets anyone read the PDF in any browser, phones included. “Withdraw publication” removes it.</li>
+<li><strong>Invite a co-author</strong> by their GitHub username. Their Overdesk finds the project, and they join it from the home view. The “Co-authors” list shows who works on the project.</li>
+<li><strong>Put new projects online automatically</strong>: a new setting, off by default.</li>
+<li><strong>Spell checking</strong> in English and French, offline: mistakes are underlined, and right-click offers corrections, “Add to project dictionary” or “Ignore everywhere in this document”. LaTeX code is not checked. Pick the language in Edit, and turn checking off in View.</li>
+<li><strong>Add a reference from a DOI or an arXiv ID</strong> in the References pane: Overdesk fetches it, gives it a clean key (for example <code>smith2023deep</code>), adds it to the .bib file and offers to insert the <code>\cite</code>. A reference already there is pointed out.</li>
+<li><strong>“Never cited” references</strong>: they are marked in the list, with a filter to show only them.</li>
+<li>“Connect GitHub” appears right in the versions, publishing and co-author dialogs when the connection is missing.</li>
+<li>The red close button no longer flickers while scrolling.</li>
+<li>A sync that waited for a change that never came no longer keeps the processor spinning.</li>
+</ul>
+</div>
+</article>
+</div>
+{release
+  ? <p class="small muted log-foot">The full history, with every file, is on <a href={RELEASES}>the releases page on GitHub</a>.</p>
+  : <p class="small muted log-foot">The full history will be on <a href={RELEASES}>the releases page on GitHub</a>, starting with the first public release.</p>}
+</div>
+</section>
+</Page>

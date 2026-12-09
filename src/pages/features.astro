@@ -1,0 +1,161 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page
+  lang="en"
+  slug="features"
+  title="What Overdesk does: editor, PDF, errors, references"
+  description="The LaTeX source and the PDF side by side, a dashboard of your projects, errors explained, references from a DOI, offline spell checking and a command palette."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">From preamble to the final PDF.</h1>
+<p class="lead">One window holds the source and the PDF. This page goes through everything else, from the dashboard to the spell checker.</p>
+</div>
+</section>
+
+<div class="wrap feat-layout">
+<nav class="toc" aria-label="On this page">
+<a href="#editor">Editor and PDF</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#templates">Templates</a>
+<a href="#problems">Problems explained</a>
+<a href="#references">References</a>
+<a href="#spelling">Spell checking</a>
+<a href="#palette">Command palette</a>
+<a href="#windows">Several windows</a>
+<a href="#appearance">Light, dark, your language</a>
+</nav>
+
+<div class="feat-list">
+<section class="feat" id="editor" aria-labelledby="h-editor">
+<h2 id="h-editor">Write on the left, read on the right.</h2>
+<p class="lead">The PDF recompiles when you pause. The toolbar, completion and search stay at the edges, and the text keeps the middle.</p>
+<picture><source media="(max-width:700px)" srcset="img/shots/detail-editor.webp" width="1400" height="1065"><img class="shot" src="img/shots/editor-light.webp" width="2880" height="1800" alt="The Overdesk project window with the file tree, the LaTeX source and the compiled PDF." fetchpriority="high" decoding="async"></picture>
+<ul class="points">
+<li><strong>SyncTeX both ways.</strong> Double-click in the PDF to reach the source line; <kbd>Ctrl</kbd>-click in the source, or <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>J</kbd>, to see the spot highlighted in the PDF.</li>
+<li><strong>A LaTeX toolbar</strong> for bold, headings, lists, formulas, figures, tables, citations, references, links and comments.</li>
+<li><strong>Completion</strong> of <code>\ref</code>, <code>\cite</code> from your <code>.bib</code> files, <code>\begin</code>, file paths and snippets.</li>
+<li><strong>Search the whole project</strong> with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd>: match case, whole word, regular expressions, replace one by one or all at once, and undo it.</li>
+<li><strong>The PDF viewer</strong> zooms, fits the width or the page, searches, shows page thumbnails, exports, and opens in your usual reader.</li>
+<li><strong>Optional Vim mode</strong>, with <code>:w</code> and <code>:q</code>. Indented line wrapping for long paragraphs.</li>
+</ul>
+</section>
+
+<section class="feat" id="dashboard" aria-labelledby="h-dashboard">
+<h2 id="h-dashboard">Find a thesis by its cover.</h2>
+<p class="lead">The dashboard shows the first page of each PDF, so the thesis is easy to tell from last year’s poster.</p>
+<picture><img class="shot" src="img/shots/detail-dashboard.webp" width="2400" height="1267" alt="The Overdesk dashboard: a Resume banner for the last project and cards showing the first page of each PDF." loading="lazy" decoding="async"></picture>
+<ul class="points">
+<li><strong>Resume</strong> reopens the last project you worked on.</li>
+<li><strong>Each card</strong> shows the page count, the word count, the template and how the last compile went.</li>
+<li><strong>Tags, archive and trash</strong>, plus a list view with columns.</li>
+<li><strong>Import</strong> a <code>.zip</code> or a folder, <strong>export</strong> a <code>.zip</code>, or bring in any project from your GitHub account.</li>
+</ul>
+</section>
+
+<section class="feat" id="templates" aria-labelledby="h-templates">
+<h2 id="h-templates">Start from a template that already compiles.</h2>
+<p class="lead">Six templates, in English and in French. The New project dialog shows real previews and asks for the author, the document language, the paper size and the text size.</p>
+<div class="templates">
+<span class="tag">Blank</span><span class="tag">Article</span><span class="tag">Report or thesis</span><span class="tag">Presentation (Beamer)</span><span class="tag">CV</span><span class="tag">Letter</span>
+</div>
+<ul class="points">
+<li><strong>First steps</strong> on the first launch: your name, where projects live, the theme, a check of the LaTeX engine, and a sample project to explore.</li>
+<li><strong>The document language</strong> picks the template text and the babel option. A project keeps its language once created.</li>
+</ul>
+</section>
+
+<section class="feat" id="problems" aria-labelledby="h-problems">
+<div class="split rev">
+<div>
+<h2 id="h-problems">When LaTeX complains, you get plain words.</h2>
+<p class="lead">“Missing $ inserted” turns into “Math symbol outside a formula”, with the line it came from and what to change.</p>
+<ul class="points one">
+<li><strong>A one-click fix</strong> when the fix is safe, such as a misspelt command.</li>
+<li><strong>Marks</strong> in the gutter and in the scroll bar, so problems are easy to find in a long file.</li>
+<li><strong>The raw log</strong> stays one click away, searchable and easy to copy.</li>
+</ul>
+</div>
+<picture class="stage-pic"><img class="shot" src="img/shots/detail-problems.webp" width="1260" height="1720" alt="The Problems panel explains an unknown command and offers a button to replace it with the right one." loading="lazy" decoding="async"></picture>
+</div>
+</section>
+
+<section class="feat" id="references" aria-labelledby="h-references">
+<div class="split">
+<div>
+<h2 id="h-references">A reference from a DOI, in one paste.</h2>
+<p class="lead">In the References pane, paste a DOI or an arXiv ID. Overdesk fetches the reference, gives it a clean key such as <code>smith2023deep</code>, adds it to your <code>.bib</code> file and offers to insert the <code>\cite</code>.</p>
+<ul class="points one">
+<li><strong>Duplicates are pointed out</strong> when the reference is already there.</li>
+<li><strong>Never cited</strong> references are marked, with a filter to see only them.</li>
+<li><strong>biblatex with biber</strong> builds the bibliography.</li>
+</ul>
+</div>
+<picture class="stage-pic"><img class="shot" src="img/shots/detail-references.webp" width="1600" height="1532" alt="The References pane after adding a reference from a DOI, with the bibliography list below." loading="lazy" decoding="async"></picture>
+</div>
+</section>
+
+<section class="feat" id="spelling" aria-labelledby="h-spelling">
+<h2 id="h-spelling">Spell checking that leaves LaTeX alone.</h2>
+<p class="lead">English and French dictionaries, offline. Mistakes are underlined in your text; commands and math are not checked.</p>
+<div class="spell" aria-hidden="true">
+<p class="spell-line"><span class="c">\section</span>{"{Results}"}<br>The spectral gap is <span class="typo">recieved</span> from the non-backtracking operator.</p>
+<div class="spell-menu">
+<span class="on">received</span>
+<span>Add to project dictionary</span>
+<span>Ignore everywhere in this document</span>
+</div>
+</div>
+<ul class="points">
+<li><strong>Right-click</strong> a word for corrections, <strong>Add to project dictionary</strong> or <strong>Ignore everywhere in this document</strong>.</li>
+<li><strong>Choose the language</strong> in the Edit menu, and turn checking off in View.</li>
+</ul>
+</section>
+
+<section class="feat" id="palette" aria-labelledby="h-palette">
+<h2 id="h-palette">Every action, two keys away.</h2>
+<p class="lead"><kbd>Ctrl</kbd> <kbd>K</kbd> opens the command palette, <kbd>Ctrl</kbd> <kbd>P</kbd> opens any file of the project, <kbd>Ctrl</kbd> <kbd>O</kbd> switches to another project.</p>
+<picture><source media="(max-width:700px)" srcset="img/shots/detail-palette.webp" width="1400" height="1065"><img class="shot" src="img/shots/palette-light.webp" width="2880" height="1800" alt="The command palette open over the editor, listing actions with their shortcuts." loading="lazy" decoding="async"></picture>
+<ul class="points">
+<li><strong>Real menus</strong>: File, Edit, Insert, View, Compile and Help, with their shortcuts. <kbd>Alt</kbd> alone opens File.</li>
+<li><strong>The Compile button</strong> and its menu: recompile from scratch, clean, export the PDF, open it elsewhere, or turn automatic compiling off.</li>
+</ul>
+</section>
+
+<section class="feat" id="windows" aria-labelledby="h-windows">
+<h2 id="h-windows">Put the PDF on the second monitor.</h2>
+<p class="lead"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>N</kbd> opens another window. Write on the laptop, proofread on the big screen; both follow what you type.</p>
+<ul class="points">
+<li><strong>The same file in two windows</strong>: what you type in one appears in the other, letter by letter, even on the same line.</li>
+<li><strong>Edits made by another program</strong>, such as another editor or a <code>git checkout</code>, are merged into the open text. If both sides changed the same lines, your text stays and the disk version is kept beside it.</li>
+<li><strong>Renaming or deleting a folder</strong> in one window moves or closes the tabs in the others. Settings and the project list follow everywhere.</li>
+<li><strong><kbd>Ctrl</kbd> <kbd>Q</kbd> saves every window</strong> before quitting. If a file cannot be saved, Overdesk says so and puts your text somewhere safe.</li>
+</ul>
+</section>
+
+<section class="feat" id="appearance" aria-labelledby="h-appearance">
+<h2 id="h-appearance">Light or dark, in English or in French.</h2>
+<p class="lead">Pick a theme and an accent colour in Settings. The interface follows your system language, and switches at once if you change it.</p>
+<picture><source media="(max-width:700px)" srcset="img/shots/detail-editor-dark.webp" width="1400" height="1065"><img class="shot" src="img/shots/editor-dark.webp" width="2880" height="1800" alt="The Overdesk project window in the dark theme." loading="lazy" decoding="async"></picture>
+<ul class="points">
+<li><strong>Everything follows the language</strong>: menus, messages, the explanations of LaTeX errors and the names of files Overdesk writes.</li>
+<li><strong>Settings by category</strong>: appearance, editor (font, size, wrapping, line numbers, Vim, toolbar), compiling, projects and sync, shortcuts.</li>
+</ul>
+</section>
+</div>
+</div>
+
+<section class="sec-tight close" aria-labelledby="h-close">
+<div class="wrap close-row">
+<div>
+<h2 class="h-xl" id="h-close">Try it on your next chapter.</h2>
+<p>Free for Windows, macOS and Linux. No account, no setup beyond the install.</p>
+</div>
+<div class="close-ctas">
+<a class="btn btn-ink" href="download.html">Download Overdesk</a>
+<a class="btn btn-line" href="sync.html">Sync and collaboration</a>
+</div>
+</div>
+</section>
+</Page>

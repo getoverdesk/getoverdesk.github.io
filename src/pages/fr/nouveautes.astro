@@ -1,0 +1,44 @@
+---
+import Page from '../../layouts/Page.astro';
+import { RELEASES, release } from '../../lib/site';
+---
+<Page
+  lang="fr"
+  slug="changelog"
+  title="Nouveautés d’Overdesk : toutes les versions"
+  description="Toutes les versions d’Overdesk, de la plus récente à la plus ancienne. Overdesk vous prévient quand une version sort, et l’installe quand vous le décidez."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">Quoi de neuf.</h1>
+<p class="lead">Toutes les versions d’Overdesk, de la plus récente à la plus ancienne. Overdesk vous prévient quand une nouvelle version sort, et l’installe quand vous le décidez.</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t">
+<div class="wrap">
+<div class="log" data-changelog>
+<article class="release">
+<div><h2 class="release-tag">v0.3.0</h2></div>
+<div class="release-body">
+<ul>
+<li><strong>Marquer une version</strong> : donnez un nom à l’état du document que vous envoyez (« Soumission ICML », « Retour du directeur »…). Les versions marquées se retrouvent dans Activité, chez tous les co-auteurs.</li>
+<li><strong>Publier une version</strong> : le PDF de la version est joint au projet, privé par défaut, pour les seuls co-auteurs. Si vous l’acceptez explicitement, un lien public permet de lire le PDF dans n’importe quel navigateur, téléphone compris. « Retirer la publication » le supprime.</li>
+<li><strong>Inviter un co-auteur</strong> par son nom d’utilisateur GitHub. Son Overdesk trouve le projet, et il le rejoint depuis l’accueil. La liste « Co-auteurs » montre qui travaille sur le projet.</li>
+<li><strong>Mettre les nouveaux projets en ligne automatiquement</strong> : nouveau réglage, désactivé par défaut.</li>
+<li><strong>Correcteur d’orthographe</strong> en français et en anglais, hors ligne : les fautes sont soulignées, et le clic droit propose des corrections, « Ajouter au dictionnaire du projet » ou « Ignorer partout dans ce document ». Le code LaTeX n’est pas vérifié. La langue se choisit dans Édition, et la vérification se coupe dans Affichage.</li>
+<li><strong>Ajouter une référence depuis un DOI ou un identifiant arXiv</strong> dans le volet Références : Overdesk récupère la référence, lui donne une clé propre (par exemple <code>smith2023deep</code>), l’ajoute au fichier .bib et propose d’insérer le <code>\cite</code>. Une référence déjà présente est signalée.</li>
+<li><strong>Références « jamais citées »</strong> : elles sont repérées dans la liste, avec un filtre pour ne voir qu’elles.</li>
+<li>« Connecter GitHub » apparaît directement dans les fenêtres de versions, de publication et de co-auteurs quand la connexion manque.</li>
+<li>La croix rouge de fermeture ne clignote plus au défilement.</li>
+<li>Une synchronisation qui attendait une modification jamais arrivée ne fait plus tourner le processeur en boucle.</li>
+</ul>
+</div>
+</article>
+</div>
+{release
+  ? <p class="small muted log-foot">L’historique complet, avec tous les fichiers, est sur <a href={RELEASES}>la page des versions sur GitHub</a>.</p>
+  : <p class="small muted log-foot">L’historique complet sera sur <a href={RELEASES}>la page des versions sur GitHub</a>, à partir de la première version publique.</p>}
+</div>
+</section>
+</Page>

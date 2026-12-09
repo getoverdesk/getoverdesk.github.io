@@ -1,0 +1,16 @@
+---
+// The big download button. With a release, it points to the files list and main.js
+// switches it to the installer for the visitor's system. Before the first public
+// release, it becomes a link to the releases page on GitHub.
+import { ui } from '../i18n/ui';
+import { RELEASES, assetUrl, pathOf, rel, release, type Lang } from '../lib/site';
+
+interface Props { lang: Lang; /** true on the download page itself */ here?: boolean }
+const { lang, here = false } = Astro.props;
+const t = ui[lang];
+// Every page of a language sits in the same folder, so the link is the same from any of them.
+const href = here ? '#files' : rel(pathOf('home', lang), pathOf('download', lang)) + '#files';
+---
+{release
+  ? <a class="btn btn-marker btn-lg" data-dl="main" href={href} data-exe={assetUrl(release, 'exe')} data-dmg={assetUrl(release, 'dmg')} data-appimage={assetUrl(release, 'appimage')}><svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-label>{t.downloadButton}</span></a>
+  : <a class="btn btn-marker btn-lg" href={RELEASES}>{t.watchButton}</a>}

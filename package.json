@@ -1,0 +1,23 @@
+{
+  "name": "overdesk-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "release": "node scripts/release.mjs",
+    "og": "node scripts/og.mjs",
+    "check": "node scripts/check-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14",
+    "katex": "0.16.22",
+    "turndown": "7.2.5"
+  },
+  "devDependencies": {
+    "lighthouse": "13.7.0",
+    "playwright-core": "1.65.2"
+  }
+}

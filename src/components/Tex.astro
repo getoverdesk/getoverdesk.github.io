@@ -1,0 +1,10 @@
+---
+// LaTeX typeset with KaTeX at build time, so the formula shows even without scripts.
+// <Tex display tex="e^{i\pi} + 1 = 0" />  (display = on its own line)
+import katex from 'katex';
+
+interface Props { tex: string; display?: boolean }
+const { tex, display = false } = Astro.props;
+const html = katex.renderToString(tex, { displayMode: display, throwOnError: true, output: 'html' });
+---
+<Fragment set:html={html} />

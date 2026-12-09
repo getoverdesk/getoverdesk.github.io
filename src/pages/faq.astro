@@ -1,0 +1,61 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page
+  lang="en"
+  slug="faq"
+  title="Overdesk FAQ: price, offline use, LaTeX, sync, privacy"
+  description="Answers before you install: Overdesk is free, works offline, needs no TeX installation, and only talks to GitHub once you connect it. Co-authors too."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">Answers before you install.</h1>
+<p class="lead">In short, Overdesk is free, works offline, needs no TeX installation, and only talks to GitHub once you connect it.</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t">
+<div class="wrap faq-layout">
+<aside class="faq-aside">
+<div class="callout">
+<h2>Write to us</h2>
+<p>Write to <a data-email="support" href="mailto:support@getoverdesk.com">support@getoverdesk.com</a>. Say which system you use and, for a compile problem, copy the raw log from the Problems panel.</p>
+</div>
+</aside>
+<div>
+<div class="faq-group">
+<h2>Getting started</h2>
+<details class="qa"><summary>Is Overdesk free?</summary><div class="a"><p>Yes. Overdesk is free for Windows, macOS and Linux, and asks for no account.</p></div></details>
+<details class="qa"><summary>Do I need to install LaTeX first?</summary><div class="a"><p>No. Overdesk comes with its own LaTeX engine and with biber for bibliographies. The first time a document compiles, the packages it needs are downloaded once, then kept.</p></div></details>
+<details class="qa"><summary>Does it work offline?</summary><div class="a"><p>Yes. Once the packages a document uses are on your computer, writing and compiling need no network. With sync on, versions made offline are counted in the status bar and sent when you are back online.</p></div></details>
+<details class="qa"><summary>Can I open a LaTeX project I already have?</summary><div class="a"><p>Yes. From the dashboard, import a <code>.zip</code> or a folder, or import any project from your GitHub account. A project is a plain folder, so your files stay as they are.</p></div></details>
+<details class="qa"><summary>Which languages does it speak?</summary><div class="a"><p>The interface is in English or French and follows your system by default; change it in Settings › Appearance. Templates and spell checking exist in both languages too.</p></div></details>
+</div>
+
+<div class="faq-group">
+<h2>Writing</h2>
+<details class="qa"><summary>Which bibliography tools are supported?</summary><div class="a"><p>biblatex with biber. <code>\cite</code> completes from your <code>.bib</code> files, and the References pane adds an entry from a DOI or an arXiv ID, with a clean key.</p></div></details>
+<details class="qa"><summary>What happens when LaTeX reports an error?</summary><div class="a"><p>The Problems panel explains common TeX messages in plain words, shows the line, and offers a one-click fix when it is safe. The raw log is one click away.</p></div></details>
+<details class="qa"><summary>Can I keep using another editor or git on the same files?</summary><div class="a"><p>Yes. When another program changes a file that is open in Overdesk, the change is merged into the text. If both sides changed the same lines, your text stays, and the version on disk is kept beside it in its own file.</p></div></details>
+<details class="qa"><summary>Is there a Vim mode?</summary><div class="a"><p>Yes, optional, in Settings › Editor. <code>:w</code> and <code>:q</code> work.</p></div></details>
+</div>
+
+<div class="faq-group">
+<h2>Sync and co-authors</h2>
+<details class="qa"><summary>Do I need a GitHub account?</summary><div class="a"><p>Only for sync and collaboration. Without one, Overdesk works entirely on your computer. With a free account, each project can live in its own private repository on your account.</p></div></details>
+<details class="qa"><summary>What do my co-authors need?</summary><div class="a"><p>Overdesk and a free GitHub account. You invite them by their GitHub username, and they join the project from their home view. If they have no account yet, Overdesk gives you a message that tells them how to create one.</p></div></details>
+<details class="qa"><summary>What if two of us edit the same lines?</summary><div class="a"><p>Your text stays in the editor and in the file. The other version is kept whole beside it, in a file named after its author and the time, and a message tells you. Overdesk never writes conflict marks into your files.</p></div></details>
+<details class="qa"><summary>Can someone read my PDF without Overdesk?</summary><div class="a"><p>Yes, if you publish a version with a public link. It opens in any browser, phones included. Overdesk only creates the link after you tick an explicit consent box, and Withdraw publication removes it.</p></div></details>
+<details class="qa"><summary>Where are my projects kept online?</summary><div class="a"><p>In private repositories on your own GitHub account, one per project. Overdesk has no server of its own.</p></div></details>
+</div>
+
+<div class="faq-group">
+<h2>Privacy and updates</h2>
+<details class="qa"><summary>Does Overdesk collect data about me?</summary><div class="a"><p>No. There is no telemetry and no analytics. The <a href="privacy.html">privacy page</a> lists every time Overdesk uses the network.</p></div></details>
+<details class="qa"><summary>How do updates work?</summary><div class="a"><p>Overdesk checks for a newer version and offers it in a small banner. It downloads it in the background, verifies its signature, and installs it only when you choose Restart.</p></div></details>
+<details class="qa"><summary>How do I report a bug?</summary><div class="a"><p>Write to <a data-email="support" href="mailto:support@getoverdesk.com">support@getoverdesk.com</a> with your system, the Overdesk version (Settings › About) and what you were doing. For a security issue, write to <a data-email="security" href="mailto:security@getoverdesk.com">security@getoverdesk.com</a>.</p></div></details>
+</div>
+</div>
+</div>
+</section>
+</Page>

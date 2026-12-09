@@ -1,0 +1,33 @@
+---
+import { ui } from '../i18n/ui';
+import { PAGES, langIndex, rel, rootOf, type Lang, type PageSlug } from '../lib/site';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props { lang: Lang; slug: PageSlug; path: string; altPath: string }
+const { lang, slug, path, altPath } = Astro.props;
+const t = ui[lang];
+const i = langIndex(lang);
+const root = rootOf(path);
+const home = rel(path, PAGES.home[i]);
+const download = rel(path, PAGES.download[i]);
+const links = t.nav.map(([s, label]) => ({ href: rel(path, PAGES[s][i]), label, current: s === slug }));
+---
+<a class="skip" href="#main">{t.skip}</a>
+<header class="top">
+<div class="wrap top-row">
+<a class="brand" href={home} aria-label={t.homeLabel}><img src={`${root}img/overdesk-logo-ink.svg`} width="132" height="32" alt="Overdesk"></a>
+<nav class="nav" aria-label={t.navLabel}>
+<ul>{links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}</ul>
+</nav>
+<div class="top-end">
+<LangSwitch lang={lang} path={path} altPath={altPath} variant="top" />
+<a class="btn btn-ink btn-sm" href={download} aria-current={slug === 'download' ? 'page' : undefined}>{t.download}</a>
+<details class="menu">
+<summary><span class="sr">{t.menu}</span><span class="burger" aria-hidden="true"></span></summary>
+<div class="menu-sheet">
+<ul>{links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}<li><a href={download}>{t.download}</a></li><LangSwitch lang={lang} path={path} altPath={altPath} variant="menu" /></ul>
+</div>
+</details>
+</div>
+</div>
+</header>

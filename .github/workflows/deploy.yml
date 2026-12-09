@@ -1,0 +1,52 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Every day, so the download buttons follow the latest public release of the app.
+  schedule:
+    - cron: '0 6 * * *'
+  # The app's release pipeline can call this after publishing a release:
+  #   gh api repos/getoverdesk/getoverdesk.github.io/dispatches -f event_type=release-published
+  repository_dispatch:
+    types: [release-published]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v7
+
+      # Writes src/data/release.json from the latest release of getoverdesk/overdesk
+      # ({"release": null} when there is none). If GitHub cannot be reached, the
+      # committed file is used and the build goes on.
+      - name: Read the latest public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/release.mjs || echo "::warning::Could not read the latest release. Building with the committed src/data/release.json."
+
+      - name: Install, build and upload the site
+        uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

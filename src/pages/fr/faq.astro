@@ -1,0 +1,61 @@
+---
+import Page from '../../layouts/Page.astro';
+---
+<Page
+  lang="fr"
+  slug="faq"
+  title="FAQ d’Overdesk : prix, hors ligne, LaTeX, synchro"
+  description="Les réponses sur Overdesk : prix, travail hors ligne, installation de LaTeX, import de projets, bibliographies, synchro GitHub, co-auteurs et confidentialité."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">Avant d’installer Overdesk.</h1>
+<p class="lead">En bref, Overdesk est gratuit, marche hors ligne, ne demande aucune installation de TeX, et ne parle à GitHub que si vous le connectez.</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t">
+<div class="wrap faq-layout">
+<aside class="faq-aside">
+<div class="callout">
+<h2>Écrivez-nous</h2>
+<p>Écrivez à <a data-email="support" href="mailto:support@getoverdesk.com">support@getoverdesk.com</a>. Dites quel système vous utilisez et, pour un problème de compilation, copiez le journal brut du panneau Problèmes.</p>
+</div>
+</aside>
+<div>
+<div class="faq-group">
+<h2>Pour commencer</h2>
+<details class="qa"><summary>Overdesk est-il gratuit ?</summary><div class="a"><p>Oui. Overdesk est gratuit pour Windows, macOS et Linux, et ne demande aucun compte.</p></div></details>
+<details class="qa"><summary>Faut-il installer LaTeX avant ?</summary><div class="a"><p>Non. Overdesk est livré avec son propre moteur LaTeX et avec biber pour les bibliographies. La première fois qu’un document compile, les paquets dont il a besoin sont téléchargés une fois, puis gardés.</p></div></details>
+<details class="qa"><summary>Est-ce que ça marche hors ligne ?</summary><div class="a"><p>Oui. Une fois les paquets d’un document sur votre ordinateur, écrire et compiler ne demandent aucun réseau. Avec la synchro, les versions faites hors ligne sont comptées dans la barre d’état et partent au retour du réseau.</p></div></details>
+<details class="qa"><summary>Puis-je ouvrir un projet LaTeX que j’ai déjà ?</summary><div class="a"><p>Oui. Depuis le tableau de bord, importez un <code>.zip</code> ou un dossier, ou n’importe quel projet de votre compte GitHub. Un projet est un simple dossier : vos fichiers restent tels quels.</p></div></details>
+<details class="qa"><summary>Quelles langues parle-t-il ?</summary><div class="a"><p>L’interface est en français ou en anglais et suit votre système par défaut ; changez-la dans Réglages › Apparence. Les modèles et le correcteur d’orthographe existent aussi dans les deux langues.</p></div></details>
+</div>
+
+<div class="faq-group">
+<h2>Écrire</h2>
+<details class="qa"><summary>Quels outils de bibliographie sont pris en charge ?</summary><div class="a"><p>biblatex avec biber. Les <code>\cite</code> se complètent depuis vos fichiers <code>.bib</code>, et le volet Références ajoute une entrée depuis un DOI ou un identifiant arXiv, avec une clé propre.</p></div></details>
+<details class="qa"><summary>Que se passe-t-il quand LaTeX signale une erreur ?</summary><div class="a"><p>Le panneau Problèmes explique les messages TeX courants avec des mots simples, montre la ligne, et propose une correction en un clic quand elle est sûre. Le journal brut est à un clic.</p></div></details>
+<details class="qa"><summary>Puis-je garder un autre éditeur ou git sur les mêmes fichiers ?</summary><div class="a"><p>Oui. Quand un autre programme change un fichier ouvert dans Overdesk, le changement est fusionné dans le texte. Si les deux côtés ont changé les mêmes lignes, votre texte reste, et la version du disque est gardée à côté dans son propre fichier.</p></div></details>
+<details class="qa"><summary>Y a-t-il un mode Vim ?</summary><div class="a"><p>Oui, en option, dans Réglages › Éditeur. <code>:w</code> et <code>:q</code> fonctionnent.</p></div></details>
+</div>
+
+<div class="faq-group">
+<h2>Synchro et co-auteurs</h2>
+<details class="qa"><summary>Faut-il un compte GitHub ?</summary><div class="a"><p>Seulement pour la synchro et le travail à plusieurs. Sans compte, Overdesk fonctionne entièrement sur votre ordinateur. Avec un compte gratuit, chaque projet peut être gardé en privé sur ce compte.</p></div></details>
+<details class="qa"><summary>De quoi mes co-auteurs ont-ils besoin ?</summary><div class="a"><p>D’Overdesk et d’un compte GitHub gratuit. Vous les invitez par leur nom d’utilisateur GitHub, et ils rejoignent le projet depuis leur accueil. S’ils n’ont pas encore de compte, Overdesk vous donne un message qui leur explique comment en créer un.</p></div></details>
+<details class="qa"><summary>Et si nous modifions les mêmes lignes ?</summary><div class="a"><p>Votre texte reste dans l’éditeur et dans le fichier. L’autre version est gardée entière à côté, dans un fichier qui porte le nom de son auteur et l’heure, et un message vous le dit. Overdesk n’écrit jamais de marques de conflit dans vos fichiers.</p></div></details>
+<details class="qa"><summary>Quelqu’un peut-il lire mon PDF sans Overdesk ?</summary><div class="a"><p>Oui, si vous publiez une version avec un lien public. Il s’ouvre dans n’importe quel navigateur, téléphone compris. Overdesk ne crée le lien qu’après une case de consentement cochée explicitement, et « Retirer la publication » le supprime.</p></div></details>
+<details class="qa"><summary>Où sont gardés mes projets en ligne ?</summary><div class="a"><p>Sur votre propre compte GitHub, en privé, chacun à part. Overdesk n’a pas de serveur à lui.</p></div></details>
+</div>
+
+<div class="faq-group">
+<h2>Confidentialité et mises à jour</h2>
+<details class="qa"><summary>Overdesk collecte-t-il des données sur moi ?</summary><div class="a"><p>Non. Aucune télémétrie, aucune mesure d’audience. La <a href="../fr/confidentialite.html">page confidentialité</a> liste chaque usage du réseau par Overdesk.</p></div></details>
+<details class="qa"><summary>Comment marchent les mises à jour ?</summary><div class="a"><p>Overdesk cherche une version plus récente et la propose dans un bandeau discret. Il la télécharge en arrière-plan, vérifie sa signature, et ne l’installe que quand vous choisissez Redémarrer.</p></div></details>
+<details class="qa"><summary>Comment signaler un bug ?</summary><div class="a"><p>Écrivez à <a data-email="support" href="mailto:support@getoverdesk.com">support@getoverdesk.com</a> en précisant votre système, la version d’Overdesk (Réglages › À propos) et ce que vous faisiez. Pour un problème de sécurité, écrivez à <a data-email="security" href="mailto:security@getoverdesk.com">security@getoverdesk.com</a>.</p></div></details>
+</div>
+</div>
+</div>
+</section>
+</Page>

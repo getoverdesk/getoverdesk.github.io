@@ -1,0 +1,128 @@
+---
+import Page from '../../layouts/Page.astro';
+---
+<Page
+  lang="fr"
+  slug="sync"
+  title="Synchro et co-auteurs dans Overdesk, via votre GitHub"
+  description="Gardez chaque projet Overdesk en privé sur votre propre compte GitHub, retrouvez-le sur vos autres ordinateurs et écrivez-le avec vos co-auteurs."
+>
+<section class="page-head">
+<div class="wrap">
+<h1 class="h-xl">Écrire à plusieurs, depuis votre propre GitHub.</h1>
+<p class="lead">Sans compte, Overdesk reste entièrement sur votre ordinateur. Avec un compte GitHub gratuit, chaque projet peut être gardé en privé sur ce compte : vous le retrouvez sur vos autres ordinateurs, et vos co-auteurs l’écrivent avec vous.</p>
+</div>
+</section>
+
+<section class="sec-tight flush-t" aria-labelledby="h-steps">
+<div class="wrap">
+<h2 class="sr" id="h-steps">Trois étapes pour synchroniser un projet</h2>
+<ol class="steps">
+<li><h3>Connecter GitHub</h3><p>Dans Réglages › Projets et synchro. Overdesk affiche un code à saisir sur github.com : aucun mot de passe ne passe par lui. La connexion est gardée dans le trousseau de votre système, jamais dans un fichier.</p></li>
+<li><h3>Mettre un projet sur GitHub</h3><p>Cliquez sur <strong>Sur cet ordinateur</strong> dans la barre d’état. Overdesk l’envoie en privé sur votre compte GitHub, sous son nom. Un projet déjà relié à GitHub est utilisé tel quel.</p></li>
+<li><h3>Inviter un co-auteur</h3><p>Tapez son nom d’utilisateur GitHub. Son Overdesk trouve le projet, et il le rejoint depuis l’accueil. La liste Co-auteurs montre qui travaille dessus.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="h-arrive">
+<div class="wrap split">
+<div>
+<h2 class="h-lg" id="h-arrive">Les changements des autres arrivent tout seuls.</h2>
+<p class="lead">Pas de fenêtre de fusion, aucun accord à donner. Overdesk vous dit qui a changé quoi, et vous laisse revenir sur n’importe quel changement.</p>
+<ul class="points one">
+<li><strong>Annoncés par leur nom</strong>, avec le fichier et le nombre de lignes. À partir de quatre personnes, un seul message résume tout.</li>
+<li><strong>Voir</strong> montre le changement mot par mot, fichier par fichier.</li>
+<li><strong>Annuler ce changement</strong> rend le texte d’avant sans bouger votre curseur, et <strong>Rétablir</strong> le fait revenir.</li>
+<li><strong>Le texte écrit par un autre</strong> reste légèrement surligné pendant dix minutes. Le survol montre qui, et quand.</li>
+<li><strong>Le fil Activité</strong> liste qui a changé quoi, du plus récent au plus ancien, avec des filtres par personne et par attribution.</li>
+</ul>
+</div>
+<div class="bleed">
+<img class="shot" src="../img/shots/detail-sync.webp" width="1600" height="1532" alt="Le fil Activité : changements de Vous, Jane Doe et Marie Curie, avec les versions marquées, Voir et Annuler ce changement (interface en anglais)." loading="lazy" decoding="async">
+</div>
+</div>
+</section>
+
+<section class="sec mist" aria-labelledby="h-conflict">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-conflict">Le texte de chacun reste intact.</h2>
+<p class="lead">Quand les mêmes lignes ont changé des deux côtés, votre texte reste dans l’éditeur et dans le fichier. L’autre version est gardée entière, juste à côté, et un message le dit. Jamais de marques <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> dans vos fichiers.</p>
+</div>
+<div class="files">
+<div class="file">
+<div class="file-name"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>chapitres/resultats.tex</div>
+<pre>On observe une transition nette
+en <b>$d = 4$, comme le prévoit</b>
+<b>le seuil de Kesten–Stigum.</b></pre>
+<p class="file-cap">Votre texte, intact</p>
+</div>
+<div class="file">
+<div class="file-name"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>chapitres/resultats (version de Marie 14h05).tex</div>
+<pre>On observe une transition nette
+en <b>$d \approx 4$, un peu au-dessus</b>
+<b>du seuil de Kesten–Stigum.</b></pre>
+<p class="file-cap">La version de Marie, gardée à côté</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="h-versions">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-versions">Les versions s’enregistrent seules.</h2>
+<p class="lead">Même à deux heures du matin, la veille du rendu, vous n’avez pas à y penser. Hors ligne, la barre d’état compte les versions en attente, et elles partent au retour du réseau.</p>
+</div>
+<div class="cols">
+<div>
+<h3>Quand une version est enregistrée</h3>
+<p>Après deux minutes sans frappe, après une compilation réussie (au plus une toutes les cinq minutes), à la fermeture du projet, ou quand vous choisissez <strong>Enregistrer une version</strong> (<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>S</kbd>) avec un message libre.</p>
+</div>
+<div>
+<h3>Quand des changements arrivent</h3>
+<p>Overdesk regarde s’il y a du nouveau environ toutes les trente secondes, et à l’ouverture du projet. Un changement reçu dans un fichier ouvert est fusionné dans le texte sans bouger votre curseur, et <kbd>Ctrl</kbd> <kbd>Z</kbd> l’annule comme une frappe. Le PDF se recompile.</p>
+</div>
+<div>
+<h3>Nommer une version</h3>
+<p>Donnez un nom à l’état que vous envoyez : « Soumission ICML », « Retour du directeur ». Les versions marquées se retrouvent dans Activité, chez tous les co-auteurs.</p>
+</div>
+<div>
+<h3>La publier</h3>
+<p>Joignez le PDF de la version au projet, privé par défaut, pour vos seuls co-auteurs. Si vous l’acceptez explicitement, un lien public permet de lire le PDF dans un navigateur, téléphone compris. <strong>Retirer la publication</strong> le supprime.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec-tight ink" aria-labelledby="h-also">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-also">Les outils du texte partagé.</h2>
+<p class="lead">Qui s’occupe de quel chapitre, et ce qu’il reste à corriger.</p>
+</div>
+<ul class="pillars cols-3">
+<li><h3>Attribuer à…</h3><p>Confiez un fichier, un dossier ou un chapitre à quelqu’un. Son nom s’affiche à côté, dans l’arborescence et dans le plan.</p></li>
+<li><h3>Notes à faire</h3><p>De petites notes attachées à un fichier, visibles par tous au-dessus de l’éditeur, à cocher, modifier ou supprimer.</p></li>
+<li><h3>Récupérer mes projets</h3><p>Sur un autre ordinateur, la liste des projets Overdesk de votre compte GitHub, et une copie ici de celui que vous voulez.</p></li>
+<li><h3>Importer depuis GitHub</h3><p>N’importe quel projet en ligne de votre compte, fait avec Overdesk ou non. Rien n’est renvoyé à l’import.</p></li>
+<li><h3>Gros fichiers</h3><p>Un avertissement au-delà de 50 Mo. Au-delà de 100 Mo, la limite de GitHub, le fichier reste sur cet ordinateur.</p></li>
+<li><h3>Déconnecter à tout moment</h3><p>Overdesk oublie la connexion sur cet ordinateur. Les projets restent ici et sur GitHub, et la synchro reprend à la reconnexion.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="sec-tight close" aria-labelledby="h-close">
+<div class="wrap close-row">
+<div>
+<h2 class="h-xl" id="h-close">La synchro ne démarre que sur votre demande.</h2>
+<p>Overdesk fonctionne entièrement sans GitHub. Activez-la pour un projet, et gardez les autres en local.</p>
+</div>
+<div class="close-ctas">
+<a class="btn btn-ink" href="../fr/telechargement.html">Télécharger Overdesk</a>
+<a class="btn btn-line" href="../fr/confidentialite.html">Lire la page confidentialité</a>
+</div>
+</div>
+</section>
+</Page>

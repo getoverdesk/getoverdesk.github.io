@@ -1,0 +1,163 @@
+---
+import Page from '../layouts/Page.astro';
+import Tex from '../components/Tex.astro';
+import DownloadButton from '../components/DownloadButton.astro';
+import ReleaseLine from '../components/ReleaseLine.astro';
+import { release } from '../lib/site';
+---
+<Page
+  lang="en"
+  slug="home"
+  title="Overdesk: a free, offline LaTeX editor for your computer"
+  description="A free LaTeX editor for Windows, macOS and Linux. The TeX engine is included, the PDF recompiles when you pause, and each project is a folder on your disk."
+  scripts={["katex", "playground.js"]}
+>
+<section class="hero">
+<div class="wrap">
+<h1 class="display"><span>Write the math.</span> <span>See it typeset.</span></h1>
+<div class="hero-foot">
+<p class="lead">Overdesk is a free LaTeX editor for Windows, macOS and Linux. Stop typing for a moment and the PDF recompiles. Each project is an ordinary folder on your disk.</p>
+<div class="hero-cta">
+<DownloadButton lang="en" />
+{release
+  ? <p class="note">Free, no account needed. <ReleaseLine lang="en" />.<br><a href="download.html">Other systems and files</a></p>
+  : <p class="note">Free, no account needed. The first public release is on its way.<br><a href="download.html">Other systems and files</a></p>}
+</div>
+</div>
+
+<div class="pg-wrap" data-pg>
+<figure class="pg">
+<div class="pg-src">
+<div class="pg-tabs"><span class="pg-tab">chapter-2.tex</span></div>
+<div class="pg-code">
+<div class="pg-line"><span class="ln">41</span><code><span class="k">\begin</span>{"{equation}"}</code></div>
+<div class="pg-line pg-edit"><span class="ln">42</span><label class="sr" for="pg-input">LaTeX formula to typeset</label><textarea id="pg-input" class="pg-input" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" data-pg-input>{String.raw`\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}`}</textarea></div>
+<div class="pg-line"><span class="ln">43</span><code><span class="k">\end</span>{"{equation}"}</code></div>
+</div>
+<div class="pg-status"><span class="pg-state" data-pg-state data-ok="Typeset" data-wait="Waiting for valid LaTeX">Typeset</span><span>Edit line 42</span></div>
+</div>
+<div class="pg-out">
+<div class="pg-tabs"><span class="pg-tab">chapter-2.pdf</span></div>
+<div class="pg-sheet">
+<div class="pg-eq">
+<div class="pg-math" data-pg-math aria-live="polite"><span class="pg-mark"><Tex display tex="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}" /></span></div>
+<span class="pg-num">(2.4)</span>
+</div>
+</div>
+<p class="pg-err" data-pg-err></p>
+</div>
+<figcaption class="sr">A small LaTeX editor: change the formula on line 42 and the page on the right typesets it.</figcaption>
+</figure>
+<div class="pg-try" role="group" aria-label="Example formulas">
+<span>Or try:</span>
+<button class="chip" type="button" aria-pressed="true" data-tex="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}">Gaussian integral</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="e^{i\pi} + 1 = 0">Euler’s identity</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}">Bayes’ theorem</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}">Basel problem</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="\hat{f}(\xi) = \int_{\mathbb{R}} f(x)\, e^{-2\pi i x \xi}\,dx">Fourier transform</button>
+<button class="chip" type="button" aria-pressed="false" data-tex="\det\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = ad - bc">A determinant</button>
+</div>
+<p class="pg-note">This preview runs in your browser. The app compiles the whole document, preamble and all, with a real TeX engine.</p>
+</div>
+</div>
+</section>
+
+<section class="sec flush" aria-labelledby="h-app">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-xl" id="h-app">Double-click the PDF, land on the right line.</h2>
+<p class="lead">Source on the left, PDF on the right. Double-click a word in the PDF and the cursor lands on its line. Ctrl-click in the source to go the other way.</p>
+</div>
+</div>
+<div class="stage">
+<div class="wrap">
+<picture><source media="(max-width:700px)" srcset="img/shots/detail-editor.webp" width="1400" height="1065"><img class="shot" src="img/shots/editor-light.webp" width="2880" height="1800" alt="The Overdesk project window, with the LaTeX source on the left and the compiled PDF on the right." loading="lazy" decoding="async"></picture>
+<ul class="facts">
+<li><h3>TeX is already inside</h3><p>No distribution to install, no missing <code>.sty</code> to hunt down. Packages arrive on the first compile and stay for offline work.</p></li>
+<li><h3>Errors in plain words</h3><p>“Undefined control sequence” becomes “Unknown command: \beign”, and one click puts back <code>\begin</code>.</p></li>
+<li><h3>Bibliographies with biber</h3><p>biblatex and biber, ready to run. <code>\cite</code> completes from your <code>.bib</code> files; a DOI becomes an entry.</p></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec-tight" aria-labelledby="h-more">
+<div class="wrap">
+<div class="sec-head">
+<h2 class="h-lg" id="h-more">The chores around the writing.</h2>
+<p class="lead">The parts of a thesis that are not the thesis: finding a project, fixing a build, citing a paper, running a command.</p>
+</div>
+<div class="rows">
+<a class="row" href="features.html#dashboard"><h3 class="row-name"><span>Dashboard</span></h3><p>Each project shows its first page, its page and word counts, and whether the last compile passed.</p><div class="row-thumb"><img src="img/shots/thumb-dashboard.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="features.html#problems"><h3 class="row-name"><span>Problems, explained</span></h3><p>Which line broke, why, and what to type instead. Marks in the gutter, the raw log one click away.</p><div class="row-thumb"><img src="img/shots/thumb-problems.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="features.html#references"><h3 class="row-name"><span>References from a DOI</span></h3><p>Paste a DOI or an arXiv ID. The entry lands in your <code>.bib</code> with a clean key, ready to cite.</p><div class="row-thumb"><img src="img/shots/thumb-references.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+<a class="row" href="features.html#palette"><h3 class="row-name"><span>Command palette</span></h3><p><kbd>Ctrl</kbd> <kbd>K</kbd> for every action, <kbd>Ctrl</kbd> <kbd>P</kbd> for any file, <kbd>Ctrl</kbd> <kbd>O</kbd> for another project.</p><div class="row-thumb"><img src="img/shots/thumb-palette.webp" alt="" loading="lazy" decoding="async" width="840" height="473"></div></a>
+</div>
+<div class="also">
+<span>Also inside:</span>
+<a class="tag" href="features.html#spelling">Spell checking, offline</a>
+<a class="tag" href="features.html#editor">SyncTeX both ways</a>
+<a class="tag" href="features.html#editor">Optional Vim mode</a>
+<a class="tag" href="features.html#templates">Six templates</a>
+<a class="tag" href="features.html#windows">Several windows</a>
+<a class="tag" href="features.html#appearance">English or French interface</a>
+</div>
+</div>
+</section>
+
+<section class="sec ink" aria-labelledby="h-yours">
+<div class="wrap ink-grid">
+<div>
+<h2 class="h-xl" id="h-yours">Your work stays on your disk.</h2>
+<p class="lead gap-t">A project is an ordinary folder, so your backup tool already knows what to do with it. Overdesk adds one hidden folder for its notes.</p>
+<ul class="tree" aria-label="A project folder">
+<li class="d"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v8.4H1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>PhD thesis</li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="hl">main.tex</span></li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v8.4H1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>chapters</li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v8.4H1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>figures</li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>references.bib</li>
+<li class="i1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4.2l1.4 1.6h7.4v8.4H1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>.overdesk</li>
+</ul>
+</div>
+<div>
+<ul class="pillars">
+<li><h3>No account</h3><p>Install it and start writing. There is no sign-up, and no server on the other end.</p></li>
+<li><h3>No telemetry</h3><p>Overdesk keeps no record of how you use it. Nothing is counted, nothing is sent back.</p></li>
+<li><h3>GitHub, only if you ask</h3><p>Turn on sync and a project goes to a private repository on your own GitHub account, and nowhere else.</p></li>
+<li><a class="more" href="privacy.html">What goes over the network, exactly</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="h-sync">
+<div class="wrap split">
+<div>
+<h2 class="h-lg" id="h-sync">Write with <span class="nowrap">co-authors,</span> through your own GitHub.</h2>
+<p class="lead">Each project can live in its own private repository. Your co-authors’ edits arrive without a prompt, signed with their name, and any one of them can be undone.</p>
+<ul class="points one">
+<li><strong>Your text is never overwritten.</strong> When the same lines changed on both sides, yours stays and theirs is kept beside it, in its own file.</li>
+<li><strong>Versions save themselves</strong> after two minutes without typing, after a compile, and when you close the project. Offline, they queue up.</li>
+<li><strong>Name the version</strong> you send to your supervisor, and publish its PDF.</li>
+</ul>
+<p class="go"><a class="more" href="sync.html">How sync and collaboration work</a></p>
+</div>
+<div class="bleed">
+<img class="shot" src="img/shots/detail-sync.webp" width="1600" height="1532" alt="The Activity feed in Overdesk: who changed which file, with View and Undo this change." loading="lazy" decoding="async">
+</div>
+</div>
+</section>
+
+<section class="sec-tight close" aria-labelledby="h-close">
+<div class="wrap close-row">
+<div>
+<h2 class="h-xl" id="h-close">Write the next chapter on your own computer.</h2>
+<p>Free for Windows, macOS and Linux. In English or French, as your system is set.</p>
+</div>
+<div class="close-ctas">
+<a class="btn btn-ink" href="download.html">Download Overdesk</a>
+<a class="btn btn-line" href="features.html">See all features</a>
+</div>
+</div>
+</section>
+</Page>

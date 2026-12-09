@@ -1,0 +1,102 @@
+---
+// The frame of every page: <head> (title, description, hreflang, Open Graph, favicons),
+// header, footer. The page body goes in the slot.
+//
+// French pages get French punctuation spacing automatically (title, description and
+// body): write « texte », « Question ? » or « Note : » with ordinary spaces.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ui } from '../i18n/ui';
+import { TWITTER, VERIFICATION } from '../config';
+import { jsonLd, structuredData } from '../lib/seo';
+import { BASE, OG_SHOTS, PAGES, frenchSpacing, pathOf, rootOf, url, type Lang, type PageSlug } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  slug: PageSlug;
+  title: string;
+  description: string;
+  /** Extra scripts after config.js and main.js: "katex" adds KaTeX (style and script). */
+  scripts?: string[];
+  /** For a guide: its path, the path of its translation if any, its breadcrumb name and date. */
+  guide?: { path: string; altPath?: string; name: string; updated: Date };
+}
+
+const { lang, slug, scripts = [], guide } = Astro.props;
+const fr = lang === 'fr';
+const title = fr ? frenchSpacing(Astro.props.title) : Astro.props.title;
+const description = fr ? frenchSpacing(Astro.props.description) : Astro.props.description;
+const path = guide ? guide.path : pathOf(slug as Exclude<PageSlug, 'guide'>, lang);
+const root = rootOf(path);
+const t = ui[lang];
+// The same page in the other language (a guide without translation: the other home page).
+const pair: [string, string] | null = guide
+  ? guide.altPath ? (fr ? [guide.altPath, path] : [path, guide.altPath]) : null
+  : PAGES[slug as Exclude<PageSlug, 'guide'>];
+const altPath = pair ? pair[fr ? 0 : 1] : PAGES.home[fr ? 0 : 1];
+const enUrl = pair && url(pair[0]);
+const frUrl = pair && url(pair[1]);
+const katex = scripts.includes('katex');
+const scriptSrcs = [
+  'config.js',
+  'main.js',
+  ...scripts.map((s) => (s === 'katex' ? 'vendor/katex/katex.min.js' : s)),
+].map((s) => root + s);
+
+const rendered = await Astro.slots.render('default');
+const body = (fr ? frenchSpacing(rendered) : rendered).trim();
+const notFound = slug === 'notfound';
+// Share image: the page's own (headline on it) or the site's.
+const h1 = (body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const ownImage = slug in OG_SHOTS;
+const ogImage = ownImage ? `${BASE}img/og/${slug}-${lang}.png` : `${BASE}img/${t.ogImage}`;
+const ogImageAlt = ownImage ? `Overdesk${fr ? '\u202f:' : '.'} ${h1}` : t.ogImageAlt;
+const ld = jsonLd(structuredData({ lang, slug, path, pair, title, description, body, guide }));
+---
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+{notFound && <Fragment><base href="/">{'\n'}<meta name="robots" content="noindex">{'\n'}</Fragment>}<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181D" media="(prefers-color-scheme: dark)">
+{VERIFICATION.google && <Fragment><meta name="google-site-verification" content={VERIFICATION.google}>{'\n'}</Fragment>}{VERIFICATION.bing && <Fragment><meta name="msvalidate.01" content={VERIFICATION.bing}>{'\n'}</Fragment>}<link rel="canonical" href={url(path)}>
+{!notFound && pair && <Fragment><link rel="alternate" hreflang="en" href={enUrl}>
+<link rel="alternate" hreflang="fr" href={frUrl}>
+<link rel="alternate" hreflang="x-default" href={enUrl}>{'\n'}</Fragment>}<link rel="icon" type="image/svg+xml" href={`${root}img/overdesk-favicon-adaptive.svg`}>
+<link rel="icon" type="image/png" sizes="32x32" href={`${root}img/overdesk-favicon-ink-32.png`}>
+<link rel="alternate icon" href={`${root}img/favicon.ico`}>
+<link rel="apple-touch-icon" href={`${root}img/apple-touch-icon.png`}>
+<link rel="manifest" href={`${root}site.webmanifest`}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overdesk">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url(path)}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:alt" content={ogImageAlt}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content={t.locale}>
+<meta property="og:locale:alternate" content={ui[fr ? 'en' : 'fr'].locale}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content={TWITTER}>
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+<meta name="twitter:image:alt" content={ogImageAlt}>
+<link rel="preload" href={`${root}fonts/plus-jakarta-sans-latin-wght-normal.woff2`} as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href={`${root}style.css`}>
+{katex && <Fragment><link rel="stylesheet" href={`${root}vendor/katex/katex.min.css`}>{'\n'}</Fragment>}{scriptSrcs.map((src) => <Fragment><script is:inline src={src} defer></script>{'\n'}</Fragment>)}<script is:inline>document.documentElement.classList.add('js')</script>
+<script is:inline type="application/ld+json" set:html={ld}></script>
+</head>
+<body>
+<Header lang={lang} slug={slug} path={path} altPath={altPath} />
+<main id="main">
+<Fragment set:html={body} />
+</main>
+<Footer lang={lang} slug={slug} path={path} />
+</body>
+</html>
