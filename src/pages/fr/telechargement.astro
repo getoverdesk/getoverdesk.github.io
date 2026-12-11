@@ -40,7 +40,7 @@ import { RELEASES, REPO, release } from '../../lib/site';
 <div class="os" data-os="mac">
 <div><h2>macOS</h2><p class="here">Votre système</p></div>
 <div class="os-files">
-<OsFile lang="fr" kind="dmg" name="Image disque" ext=".dmg">Une seule application universelle, Intel et Apple silicon</OsFile>
+<OsFile lang="fr" kind="dmg" name="Image disque" ext=".dmg">Une seule application universelle, Intel et Apple silicon. <a href="#mac-premier-lancement">Premier lancement</a></OsFile>
 </div>
 </div>
 <div class="os" data-os="linux">
@@ -62,6 +62,15 @@ import { RELEASES, REPO, release } from '../../lib/site';
 <p class="lead">Un court écran Premiers pas règle votre nom, le dossier des projets et le thème, vérifie le moteur LaTeX, et propose un projet d’exemple.</p>
 </div>
 <div class="cols">
+<div id="mac-premier-lancement">
+<h3>Premier lancement sur Mac</h3>
+<p>Overdesk pour macOS n’est pas encore signé par Apple : la première fois, macOS l’arrête avec « Apple n’a pas pu vérifier… ». Ouvrez l’app une fois, fermez ce message, puis allez dans Réglages Système › Confidentialité et sécurité, descendez et cliquez « Ouvrir quand même » à côté d’Overdesk, puis confirmez. Une seule fois suffit.</p>
+<p>Si macOS dit que l’app « est endommagée », c’est la même vérification : placez Overdesk dans Applications, puis lancez une fois dans le Terminal : <code>xattr -dr com.apple.quarantine /Applications/Overdesk.app</code></p>
+</div>
+<div>
+<h3>Sous Windows</h3>
+<p>Windows peut afficher « Windows a protégé votre ordinateur » la première fois. Cliquez « Informations complémentaires », puis « Exécuter quand même ».</p>
+</div>
 <div>
 <h3>La première compilation demande du réseau</h3>
 <p>La première fois qu’un document compile, Overdesk télécharge les paquets LaTeX dont il a besoin. Ils sont gardés : les compilations suivantes marchent hors ligne.</p>

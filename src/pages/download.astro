@@ -40,7 +40,7 @@ import { RELEASES, REPO, release } from '../lib/site';
 <div class="os" data-os="mac">
 <div><h2>macOS</h2><p class="here">Your system</p></div>
 <div class="os-files">
-<OsFile lang="en" kind="dmg" name="Disk image" ext=".dmg">One universal app for Intel and Apple silicon</OsFile>
+<OsFile lang="en" kind="dmg" name="Disk image" ext=".dmg">One universal app for Intel and Apple silicon. <a href="#mac-first-launch">First launch</a></OsFile>
 </div>
 </div>
 <div class="os" data-os="linux">
@@ -62,6 +62,15 @@ import { RELEASES, REPO, release } from '../lib/site';
 <p class="lead">A short First steps screen sets up your name, where projects live and the theme, checks the LaTeX engine, and offers a sample project.</p>
 </div>
 <div class="cols">
+<div id="mac-first-launch">
+<h3>First launch on a Mac</h3>
+<p>Overdesk for macOS is not yet signed by Apple, so the first time macOS stops it with « Apple could not verify… ». Open the app once, close that message, then go to System Settings › Privacy &amp; Security, scroll down and click « Open Anyway » next to Overdesk, and confirm. You only do this once.</p>
+<p>If macOS says the app « is damaged », it is the same check: move Overdesk to Applications, then run this once in Terminal: <code>xattr -dr com.apple.quarantine /Applications/Overdesk.app</code></p>
+</div>
+<div>
+<h3>On Windows</h3>
+<p>Windows may show « Windows protected your PC » the first time. Click « More info », then « Run anyway ».</p>
+</div>
 <div>
 <h3>The first compile needs the network</h3>
 <p>The first time a document compiles, Overdesk downloads the LaTeX packages it needs. They are kept, so later compiles work offline.</p>
