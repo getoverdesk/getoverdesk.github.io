@@ -245,29 +245,66 @@
     return html;
   }
 
+  var OPEN_COUNT = 2; /* keep in step with CHANGELOG_OPEN in src/lib/site.ts */
+
+  function tagKey(t) {
+    return String(t || '').replace(/^v?/, '').split('.').map(function (n) { return parseInt(n, 10) || 0; });
+  }
+
+  function isNewer(a, b) {
+    var x = tagKey(a), y = tagKey(b);
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    }
+    return false;
+  }
+
+  /* Fold a release that fell out of the two newest into a <details>, same markup as the build. */
+  function fold(article) {
+    if (!article || article.tagName !== 'ARTICLE') return;
+    var tag = article.getAttribute('data-tag');
+    var date = article.querySelector('.release-date');
+    var d = document.createElement('details');
+    d.className = 'release release-fold';
+    d.setAttribute('data-tag', tag);
+    d.innerHTML = '<summary class="release-sum"><span class="release-tag">' + esc(tag) + '</span>' +
+      (date ? '<span class="release-date">' + esc(date.textContent) + '</span>' : '') + '</summary>';
+    d.appendChild(article.querySelector('.release-body'));
+    article.parentNode.replaceChild(d, article);
+  }
+
+  /* The page is built with every release already in it. Only when GitHub has a newer one, add it on top. */
   function renderChangelog() {
     var holder = document.querySelector('[data-changelog]');
     if (!holder) return;
+    var first = holder.querySelector('[data-tag]');
+    var known = first ? first.getAttribute('data-tag') : '';
     fetch(LIST_API, { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
       .then(function (releases) {
-        releases = (releases || []).filter(function (r) { return !r.draft && !r.prerelease; });
-        if (!releases.length) throw new Error('no releases');
+        var r = (releases || []).filter(function (x) { return !x.draft && !x.prerelease; })[0];
+        if (!r) return;
+        var tag = String(r.tag_name || '').replace(/^v?/, 'v');
+        if (holder.querySelector('[data-tag="' + tag + '"]') || (known && !isNewer(tag, known))) return;
         var fmt = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-        holder.innerHTML = releases.map(function (r, i) {
-          var tag = esc(String(r.tag_name || '').replace(/^v?/, 'v'));
-          var date = r.published_at ? fmt.format(new Date(r.published_at)) : '';
-          return '<article class="release"><div><h2 class="release-tag">' + tag + '</h2>' +
-            (date ? '<p class="release-date">' + esc(date) + '</p>' : '') +
-            (i === 0 ? '<span class="release-latest">' + (lang === 'fr' ? 'Dernière version' : 'Latest') + '</span>' : '') +
-            '</div><div class="release-body">' + markdown(r.body) + '</div></article>';
-        }).join('');
+        var date = r.published_at ? fmt.format(new Date(r.published_at)) : '';
+        var el = document.createElement('article');
+        el.className = 'release';
+        el.setAttribute('data-tag', tag);
+        el.innerHTML = '<div><h2 class="release-tag">' + esc(tag) + '</h2>' +
+          (date ? '<p class="release-date">' + esc(date) + '</p>' : '') +
+          '<span class="release-latest">' + (lang === 'fr' ? 'Dernière version' : 'Latest') + '</span></div>' +
+          '<div class="release-body">' + markdown(r.body) + '</div>';
+        var old = holder.querySelector('.release-latest');
+        if (old) old.parentNode.removeChild(old);
+        holder.insertBefore(el, holder.firstChild);
+        fold(holder.children[OPEN_COUNT]);
       })
       .catch(function () {
-        /* keep the static notes already in the page */
+        /* the notes already in the page stay as they are */
       });
   }
 

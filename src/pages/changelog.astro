@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import Release from '../components/Release.astro';
 import { RELEASES, release } from '../lib/site';
 ---
 <Page
@@ -18,9 +19,7 @@ import { RELEASES, release } from '../lib/site';
 <section class="sec-tight flush-t">
 <div class="wrap">
 <div class="log" data-changelog>
-<article class="release">
-<div><h2 class="release-tag">v0.3.8</h2></div>
-<div class="release-body">
+<Release tag="v0.3.8" index={0} lang="en">
 <ul>
 <li><strong>GitHub stays connected</strong>: GitHub ends connections after 8 hours; Overdesk now renews them on its own. If a connection still ends, the app says why.</li>
 <li><strong>Paste a table</strong> from Excel, LibreOffice, Google Sheets, Word or a web page: it becomes a LaTeX table.</li>
@@ -28,19 +27,13 @@ import { RELEASES, release } from '../lib/site';
 <li><strong>Template gallery</strong>: each card shows the template’s first page.</li>
 <li><strong>Safer compiles</strong>: a project can no longer make the compiler run its own programs.</li>
 </ul>
-</div>
-</article>
-<article class="release">
-<div><h2 class="release-tag">v0.3.7</h2></div>
-<div class="release-body">
+</Release>
+<Release tag="v0.3.7" index={1} lang="en">
 <ul>
 <li><strong>Co-authors</strong>: when GitHub isn’t connected, the dialog shows one calm sentence and the “Connect GitHub” button, with no form that can’t work.</li>
 </ul>
-</div>
-</article>
-<article class="release">
-<div><h2 class="release-tag">v0.3.5</h2></div>
-<div class="release-body">
+</Release>
+<Release tag="v0.3.5" index={2} lang="en">
 <ul>
 <li><strong>Template gallery</strong>: journals (ACM, IEEE, Elsevier, APS, AMS), conferences (NeurIPS, ICML, ICLR, ACL, CVPR, AAAI, LNCS, PMLR), thesis, talk, letter. Official kits download on demand.</li>
 <li><strong>Import a template</strong> from a link, an archive or a folder. Problems are pointed out, and never block the import.</li>
@@ -48,11 +41,8 @@ import { RELEASES, release } from '../lib/site';
 <li>“Check for updates” always answers, even when there is nothing new.</li>
 <li>Imported archives can no longer write outside the project folder.</li>
 </ul>
-</div>
-</article>
-<article class="release">
-<div><h2 class="release-tag">v0.3.4</h2></div>
-<div class="release-body">
+</Release>
+<Release tag="v0.3.4" index={3} lang="en">
 <ul>
 <li><strong>First public version</strong>: Overdesk is a free download for Windows, macOS and Linux, and updates itself after that.</li>
 <li><strong>Updates work without a GitHub account</strong>: “Check for updates” no longer asks you to connect GitHub.</li>
@@ -60,11 +50,8 @@ import { RELEASES, release } from '../lib/site';
 <li><strong>“Reconnect GitHub” no longer comes back for no reason</strong>: a passing refusal, a rate limit or a shaky network no longer signs you out.</li>
 <li>If GitHub refuses access to one project while your account is connected, Overdesk says so plainly instead of asking you to reconnect.</li>
 </ul>
-</div>
-</article>
-<article class="release">
-<div><h2 class="release-tag">v0.3.0</h2></div>
-<div class="release-body">
+</Release>
+<Release tag="v0.3.0" index={4} lang="en">
 <ul>
 <li><strong>Mark a version</strong>: give a name to the state of the document you send out (“ICML submission”, “Supervisor’s comments”…). Marked versions show up in Activity, for every co-author.</li>
 <li><strong>Publish a version</strong>: the version’s PDF is attached to the project, private by default, for co-authors only. If you explicitly agree, a public link lets anyone read the PDF in any browser, phones included. “Withdraw publication” removes it.</li>
@@ -77,8 +64,7 @@ import { RELEASES, release } from '../lib/site';
 <li>The red close button no longer flickers while scrolling.</li>
 <li>A sync that waited for a change that never came no longer keeps the processor spinning.</li>
 </ul>
-</div>
-</article>
+</Release>
 </div>
 {release
   ? <p class="small muted log-foot">The full history, with every file, is on <a href={RELEASES}>the releases page on GitHub</a>.</p>

@@ -352,6 +352,18 @@ a.tag:hover{background:var(--mist-2)}
 .release-body code{background:var(--mist);padding:.1em .35em;border-radius:4px}
 .release-body a{color:var(--ink)}
 @media (max-width:720px){.release{grid-template-columns:1fr}}
+.release-fold{display:block;padding:0}
+.release-sum{display:flex;align-items:baseline;gap:6px 20px;flex-wrap:wrap;padding:28px 0;cursor:pointer;list-style:none;position:relative;padding-right:32px}
+.release-sum::-webkit-details-marker{display:none}
+.release-sum::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--graphite);border-bottom:2px solid var(--graphite);transform:rotate(45deg);transition:transform .2s ease}
+.release-fold[open] > .release-sum::after{transform:rotate(-135deg);margin-top:-2px}
+.release-sum:hover::after{border-color:var(--ink)}
+.release-sum:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.release-sum .release-tag{font-size:1.75rem;line-height:1}
+.release-sum .release-date{margin-top:0}
+.release-fold > .release-body{padding:4px 0 44px}
+@media (min-width:721px){.release-fold > .release-body{margin-left:228px}}
+@media (prefers-reduced-motion:reduce){.release-sum::after{transition:none}}
 
 /* FAQ */
 .faq-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:48px 80px;align-items:start}

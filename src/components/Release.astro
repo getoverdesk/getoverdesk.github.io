@@ -1,0 +1,19 @@
+---
+import { CHANGELOG_DATES, CHANGELOG_OPEN, longDate, type Lang } from '../lib/site';
+interface Props { tag: string; index: number; lang: Lang }
+const { tag, index, lang } = Astro.props;
+const iso = CHANGELOG_DATES[tag];
+const date = iso ? longDate(iso, lang) : '';
+const latest = index === 0;
+const badge = lang === 'fr' ? 'Dernière version' : 'Latest';
+const folded = index >= CHANGELOG_OPEN;
+---
+{folded
+  ? <details class="release release-fold" data-tag={tag}>
+      <summary class="release-sum"><span class="release-tag">{tag}</span>{date && <span class="release-date">{date}</span>}</summary>
+      <div class="release-body"><slot /></div>
+    </details>
+  : <article class="release" data-tag={tag}>
+      <div><h2 class="release-tag">{tag}</h2>{date && <p class="release-date">{date}</p>}{latest && <span class="release-latest">{badge}</span>}</div>
+      <div class="release-body"><slot /></div>
+    </article>}

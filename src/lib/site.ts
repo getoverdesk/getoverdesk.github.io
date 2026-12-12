@@ -59,3 +59,22 @@ export function releaseLine(r: Release, lang: Lang): string {
   const month = Number(r.date.slice(5, 7));
   return `v${r.version}, ${MONTHS[lang][month - 1]} ${year}`;
 }
+
+/* ---- Changelog ---- */
+
+/** Publication date of each release shown on the changelog pages (the notes themselves live in the pages). Add the new tag here first. */
+export const CHANGELOG_DATES: Record<string, string> = {
+  'v0.3.8': '2026-12-12',
+  'v0.3.7': '2026-12-09',
+  'v0.3.5': '2026-12-09',
+  'v0.3.4': '2026-12-09',
+};
+
+/** Releases opened by default; older ones are folded. Keep in step with OPEN_COUNT in public/main.js. */
+export const CHANGELOG_OPEN = 2;
+
+/** "12 December 2026" / "12 décembre 2026" from an ISO date. */
+export function longDate(iso: string, lang: Lang): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d} ${MONTHS[lang][m - 1]} ${y}`;
+}

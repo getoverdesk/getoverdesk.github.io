@@ -1,5 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro';
+import Release from '../../components/Release.astro';
 import { RELEASES, release } from '../../lib/site';
 ---
 <Page
@@ -18,9 +19,7 @@ import { RELEASES, release } from '../../lib/site';
 <section class="sec-tight flush-t">
 <div class="wrap">
 <div class="log" data-changelog>
-<article class="release">
-<div><h2 class="release-tag">v0.3.8</h2></div>
-<div class="release-body">
+<Release tag="v0.3.8" index={0} lang="fr">
 <ul>
 <li><strong>GitHub reste connecté</strong> : GitHub fait expirer les connexions au bout de 8 heures ; Overdesk les renouvelle désormais tout seul. Si une connexion prend fin malgré tout, l’application dit pourquoi.</li>
 <li><strong>Coller un tableau</strong> depuis Excel, LibreOffice, Google Sheets, Word ou une page web : il devient un tableau LaTeX.</li>
@@ -28,19 +27,13 @@ import { RELEASES, release } from '../../lib/site';
 <li><strong>Galerie de modèles</strong> : chaque carte montre la première page du modèle.</li>
 <li><strong>Compilation plus sûre</strong> : un projet ne peut plus faire lancer ses propres programmes au compilateur.</li>
 </ul>
-</div>
-</article>
-<article class="release">
-<div><h2 class="release-tag">v0.3.7</h2></div>
-<div class="release-body">
+</Release>
+<Release tag="v0.3.7" index={1} lang="fr">
 <ul>
 <li><strong>Co-auteurs</strong> : quand GitHub n’est pas connecté, la fenêtre affiche une phrase calme et le bouton « Connecter GitHub », sans formulaire inutilisable.</li>
 </ul>
-</div>
-</article>
-<article class="release">
-<div><h2 class="release-tag">v0.3.5</h2></div>
-<div class="release-body">
+</Release>
+<Release tag="v0.3.5" index={2} lang="fr">
 <ul>
 <li><strong>Galerie de modèles</strong> : revues (ACM, IEEE, Elsevier, APS, AMS), conférences (NeurIPS, ICML, ICLR, ACL, CVPR, AAAI, LNCS, PMLR), thèse, présentation, lettre. Les kits officiels se téléchargent à la demande.</li>
 <li><strong>Importer un modèle</strong> depuis un lien, une archive ou un dossier. Les problèmes sont signalés, sans jamais bloquer l’import.</li>
@@ -48,11 +41,8 @@ import { RELEASES, release } from '../../lib/site';
 <li>« Rechercher une mise à jour » répond toujours, même quand il n’y a rien de nouveau.</li>
 <li>Les archives importées ne peuvent plus écrire en dehors du dossier du projet.</li>
 </ul>
-</div>
-</article>
-<article class="release">
-<div><h2 class="release-tag">v0.3.4</h2></div>
-<div class="release-body">
+</Release>
+<Release tag="v0.3.4" index={3} lang="fr">
 <ul>
 <li><strong>Première version publique</strong> : Overdesk se télécharge librement pour Windows, macOS et Linux, et se met ensuite à jour tout seul.</li>
 <li><strong>Les mises à jour fonctionnent sans compte GitHub</strong> : « Rechercher une mise à jour » ne demande plus de connecter GitHub.</li>
@@ -60,11 +50,8 @@ import { RELEASES, release } from '../../lib/site';
 <li><strong>« Reconnecter GitHub » ne revient plus sans raison</strong> : un refus passager, une limite de requêtes ou un réseau instable ne déconnectent plus votre compte.</li>
 <li>Si GitHub refuse l’accès à un projet précis alors que votre compte est connecté, Overdesk le dit clairement au lieu de vous demander de vous reconnecter.</li>
 </ul>
-</div>
-</article>
-<article class="release">
-<div><h2 class="release-tag">v0.3.0</h2></div>
-<div class="release-body">
+</Release>
+<Release tag="v0.3.0" index={4} lang="fr">
 <ul>
 <li><strong>Marquer une version</strong> : donnez un nom à l’état du document que vous envoyez (« Soumission ICML », « Retour du directeur »…). Les versions marquées se retrouvent dans Activité, chez tous les co-auteurs.</li>
 <li><strong>Publier une version</strong> : le PDF de la version est joint au projet, privé par défaut, pour les seuls co-auteurs. Si vous l’acceptez explicitement, un lien public permet de lire le PDF dans n’importe quel navigateur, téléphone compris. « Retirer la publication » le supprime.</li>
@@ -77,8 +64,7 @@ import { RELEASES, release } from '../../lib/site';
 <li>La croix rouge de fermeture ne clignote plus au défilement.</li>
 <li>Une synchronisation qui attendait une modification jamais arrivée ne fait plus tourner le processeur en boucle.</li>
 </ul>
-</div>
-</article>
+</Release>
 </div>
 {release
   ? <p class="small muted log-foot">L’historique complet, avec tous les fichiers, est sur <a href={RELEASES}>la page des versions sur GitHub</a>.</p>
