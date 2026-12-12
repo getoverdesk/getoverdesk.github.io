@@ -7,7 +7,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { ui } from '../i18n/ui';
-import { TWITTER, VERIFICATION } from '../config';
+import { CF_ANALYTICS_TOKEN, TWITTER, VERIFICATION } from '../config';
 import { jsonLd, structuredData } from '../lib/seo';
 import { responsiveImages } from '../lib/images';
 import { BASE, OG_SHOTS, PAGES, frenchSpacing, pathOf, rootOf, url, type Lang, type PageSlug } from '../lib/site';
@@ -94,6 +94,7 @@ const ld = jsonLd(structuredData({ lang, slug, path, pair, title, description, b
 <link rel="stylesheet" href={`${root}style.css`}>
 {katex && <Fragment><link rel="stylesheet" href={`${root}vendor/katex/katex.min.css`}>{'\n'}</Fragment>}{scriptSrcs.map((src) => <Fragment><script is:inline src={src} defer></script>{'\n'}</Fragment>)}<script is:inline>document.documentElement.classList.add('js')</script>
 <script is:inline type="application/ld+json" set:html={ld}></script>
+{CF_ANALYTICS_TOKEN && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>}
 </head>
 <body>
 <Header lang={lang} slug={slug} path={path} altPath={altPath} />

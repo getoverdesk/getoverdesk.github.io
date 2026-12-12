@@ -22,3 +22,11 @@ export const GITHUB_ORG = 'https://github.com/getoverdesk';
 
 /** Contact address in the structured data. */
 export const ORG_EMAIL = 'contact@getoverdesk.com';
+
+/**
+ * Cloudflare Web Analytics site token (Cloudflare dashboard → Analytics & Logs →
+ * Web Analytics → Add a site → getoverdesk.com → copy the token from the snippet).
+ * Counts visits without cookies. Empty = no script on any page, and the privacy
+ * pages keep saying there is no audience measurement.
+ */
+export const CF_ANALYTICS_TOKEN = '6f09ad4dc27e44c8a5e7a609f7699c35';

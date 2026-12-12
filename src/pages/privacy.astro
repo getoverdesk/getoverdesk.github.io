@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import { CF_ANALYTICS_TOKEN } from '../config';
 ---
 <Page
   lang="en"
@@ -48,7 +49,9 @@ import Page from '../layouts/Page.astro';
 </div>
 <div>
 <h2 class="h-md">This website</h2>
-<p class="gap-s">No cookies, no analytics, no fonts or scripts from other sites. Pages ask api.github.com whether a newer version is out, and the changelog lists releases from there. That is the only request made to another site.</p>
+{CF_ANALYTICS_TOKEN
+  ? <p class="gap-s">No cookies and no fonts from other sites. Visits are counted with Cloudflare Web Analytics, which, according to Cloudflare, uses no cookies and does not fingerprint or follow visitors across sites. It gives us totals only: pages viewed, referring sites, countries. Pages also ask api.github.com whether a newer version is out, and the changelog lists releases from there.</p>
+  : <p class="gap-s">No cookies, no analytics, no fonts or scripts from other sites. Pages ask api.github.com whether a newer version is out, and the changelog lists releases from there. That is the only request made to another site.</p>}
 <p>Questions about privacy or security: <a data-email="security" href="mailto:security@getoverdesk.com">security@getoverdesk.com</a>.</p>
 </div>
 </div>

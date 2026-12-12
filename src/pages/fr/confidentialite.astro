@@ -1,5 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro';
+import { CF_ANALYTICS_TOKEN } from '../../config';
 ---
 <Page
   lang="fr"
@@ -48,7 +49,9 @@ import Page from '../../layouts/Page.astro';
 </div>
 <div>
 <h2 class="h-md">Ce site</h2>
-<p class="gap-s">Pas de cookies, pas de mesure d’audience, ni polices ni scripts venus d’autres sites. Les pages demandent à api.github.com si une version plus récente est sortie, et la page Nouveautés y lit la liste des versions. C’est la seule requête faite à un autre site.</p>
+{CF_ANALYTICS_TOKEN
+  ? <p class="gap-s">Pas de cookies, ni polices venues d’autres sites. Les visites sont comptées avec Cloudflare Web Analytics qui, selon Cloudflare, n’utilise pas de cookies et ne vous identifie ni ne vous suit d’un site à l’autre. Nous ne voyons que des totaux : pages vues, sites d’origine, pays. Les pages demandent aussi à api.github.com si une version plus récente est sortie, et la page Nouveautés y lit la liste des versions.</p>
+  : <p class="gap-s">Pas de cookies, pas de mesure d’audience, ni polices ni scripts venus d’autres sites. Les pages demandent à api.github.com si une version plus récente est sortie, et la page Nouveautés y lit la liste des versions. C’est la seule requête faite à un autre site.</p>}
 <p>Questions de confidentialité ou de sécurité : <a data-email="security" href="mailto:security@getoverdesk.com">security@getoverdesk.com</a>.</p>
 </div>
 </div>
