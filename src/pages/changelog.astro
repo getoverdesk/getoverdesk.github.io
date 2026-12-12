@@ -19,7 +19,21 @@ import { RELEASES, release } from '../lib/site';
 <section class="sec-tight flush-t">
 <div class="wrap">
 <div class="log" data-changelog>
-<Release tag="v0.3.8" index={0} lang="en">
+<Release tag="v0.3.11" index={0} lang="en">
+<ul>
+<li><strong>Import from Overleaf</strong>: download your Overleaf project as a .zip and drop it on the projects page, or use “From Overleaf…”. Overdesk finds the main file, picks the right engine, prepares the packages and tells you what it did. Several projects at once work too.</li>
+<li><strong>More projects compile as they are</strong>: SVG images without Inkscape, pdfTeX-only commands, minted and externalized TikZ.</li>
+<li><strong>Export as a template</strong>: share a project as a reusable template. Overdesk removes personal details, shows you what was set aside, and lets you check before saving.</li>
+<li><strong>“Share” button</strong> in the project bar: invite co-authors or send the PDF, even before the project is online.</li>
+<li><strong>Insert an image…</strong>: the image is copied into the project and the figure is written for you.</li>
+<li><strong>Bibliography</strong>: a references file created by Overdesk is wired into the document on its own.</li>
+<li><strong>“Thesis”</strong> in New project, in English and French.</li>
+<li><strong>First launch</strong>: the compiler gets ready on its own, with clear progress; during a compile you see packages download.</li>
+<li><strong>After connecting GitHub</strong>: put your projects online, or bring them to a new computer, in one click.</li>
+<li><strong>Security</strong>: the app itself picks every file it opens or saves, and imports refuse booby-trapped archives.</li>
+</ul>
+</Release>
+<Release tag="v0.3.8" index={1} lang="en">
 <ul>
 <li><strong>GitHub stays connected</strong>: GitHub ends connections after 8 hours; Overdesk now renews them on its own. If a connection still ends, the app says why.</li>
 <li><strong>Paste a table</strong> from Excel, LibreOffice, Google Sheets, Word or a web page: it becomes a LaTeX table.</li>
@@ -28,12 +42,12 @@ import { RELEASES, release } from '../lib/site';
 <li><strong>Safer compiles</strong>: a project can no longer make the compiler run its own programs.</li>
 </ul>
 </Release>
-<Release tag="v0.3.7" index={1} lang="en">
+<Release tag="v0.3.7" index={2} lang="en">
 <ul>
 <li><strong>Co-authors</strong>: when GitHub isn’t connected, the dialog shows one calm sentence and the “Connect GitHub” button, with no form that can’t work.</li>
 </ul>
 </Release>
-<Release tag="v0.3.5" index={2} lang="en">
+<Release tag="v0.3.5" index={3} lang="en">
 <ul>
 <li><strong>Template gallery</strong>: journals (ACM, IEEE, Elsevier, APS, AMS), conferences (NeurIPS, ICML, ICLR, ACL, CVPR, AAAI, LNCS, PMLR), thesis, talk, letter. Official kits download on demand.</li>
 <li><strong>Import a template</strong> from a link, an archive or a folder. Problems are pointed out, and never block the import.</li>
@@ -42,7 +56,7 @@ import { RELEASES, release } from '../lib/site';
 <li>Imported archives can no longer write outside the project folder.</li>
 </ul>
 </Release>
-<Release tag="v0.3.4" index={3} lang="en">
+<Release tag="v0.3.4" index={4} lang="en">
 <ul>
 <li><strong>First public version</strong>: Overdesk is a free download for Windows, macOS and Linux, and updates itself after that.</li>
 <li><strong>Updates work without a GitHub account</strong>: “Check for updates” no longer asks you to connect GitHub.</li>
@@ -51,7 +65,7 @@ import { RELEASES, release } from '../lib/site';
 <li>If GitHub refuses access to one project while your account is connected, Overdesk says so plainly instead of asking you to reconnect.</li>
 </ul>
 </Release>
-<Release tag="v0.3.0" index={4} lang="en">
+<Release tag="v0.3.0" index={5} lang="en">
 <ul>
 <li><strong>Mark a version</strong>: give a name to the state of the document you send out (“ICML submission”, “Supervisor’s comments”…). Marked versions show up in Activity, for every co-author.</li>
 <li><strong>Publish a version</strong>: the version’s PDF is attached to the project, private by default, for co-authors only. If you explicitly agree, a public link lets anyone read the PDF in any browser, phones included. “Withdraw publication” removes it.</li>
