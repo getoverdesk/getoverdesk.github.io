@@ -64,6 +64,7 @@ export function releaseLine(r: Release, lang: Lang): string {
 
 /** Publication date of each release shown on the changelog pages (the notes themselves live in the pages). Add the new tag here first. */
 export const CHANGELOG_DATES: Record<string, string> = {
+  'v0.3.12': '2026-12-13',
   'v0.3.11': '2026-12-12',
   'v0.3.8': '2026-12-12',
   'v0.3.7': '2026-12-09',

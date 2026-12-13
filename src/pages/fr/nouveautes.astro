@@ -19,7 +19,14 @@ import { RELEASES, release } from '../../lib/site';
 <section class="sec-tight flush-t">
 <div class="wrap">
 <div class="log" data-changelog>
-<Release tag="v0.3.11" index={0} lang="fr">
+<Release tag="v0.3.12" index={0} lang="fr">
+<ul>
+<li><strong>Galerie de modèles plus claire</strong> : chaque carte dit vraiment où en est le modèle (« Inclus », « Site officiel », « Téléchargé »), la licence s’affiche dans votre langue, et les cartes sont alignées, aperçus compris.</li>
+<li><strong>Télécharger un modèle pour plus tard</strong> : un petit bouton sur chaque carte garde le modèle sur votre ordinateur, pour l’utiliser hors ligne, sans créer de projet. On peut l’arrêter, et retirer la copie gardée.</li>
+<li><strong>Téléchargements plus fiables</strong> : la progression avance même quand le site n’annonce pas la taille, une coupure de connexion est réessayée une fois toute seule, et « Réessayer » apparaît si ça échoue encore.</li>
+</ul>
+</Release>
+<Release tag="v0.3.11" index={1} lang="fr">
 <ul>
 <li><strong>Importer depuis Overleaf</strong> : téléchargez votre projet Overleaf en .zip et glissez-le sur la page des projets, ou passez par « Depuis Overleaf… ». Overdesk trouve le fichier principal, choisit le bon moteur, prépare les paquets et vous dit ce qu’il a fait. Plusieurs projets d’un coup, c’est possible aussi.</li>
 <li><strong>Plus de projets compilent tels quels</strong> : images SVG sans Inkscape, commandes propres à pdfTeX, minted et TikZ externalisé.</li>
@@ -33,7 +40,7 @@ import { RELEASES, release } from '../../lib/site';
 <li><strong>Sécurité</strong> : l’application choisit elle-même chaque fichier à ouvrir ou à enregistrer, et les imports refusent les archives piégées.</li>
 </ul>
 </Release>
-<Release tag="v0.3.8" index={1} lang="fr">
+<Release tag="v0.3.8" index={2} lang="fr">
 <ul>
 <li><strong>GitHub reste connecté</strong> : GitHub fait expirer les connexions au bout de 8 heures ; Overdesk les renouvelle désormais tout seul. Si une connexion prend fin malgré tout, l’application dit pourquoi.</li>
 <li><strong>Coller un tableau</strong> depuis Excel, LibreOffice, Google Sheets, Word ou une page web : il devient un tableau LaTeX.</li>
@@ -42,12 +49,12 @@ import { RELEASES, release } from '../../lib/site';
 <li><strong>Compilation plus sûre</strong> : un projet ne peut plus faire lancer ses propres programmes au compilateur.</li>
 </ul>
 </Release>
-<Release tag="v0.3.7" index={2} lang="fr">
+<Release tag="v0.3.7" index={3} lang="fr">
 <ul>
 <li><strong>Co-auteurs</strong> : quand GitHub n’est pas connecté, la fenêtre affiche une phrase calme et le bouton « Connecter GitHub », sans formulaire inutilisable.</li>
 </ul>
 </Release>
-<Release tag="v0.3.5" index={3} lang="fr">
+<Release tag="v0.3.5" index={4} lang="fr">
 <ul>
 <li><strong>Galerie de modèles</strong> : revues (ACM, IEEE, Elsevier, APS, AMS), conférences (NeurIPS, ICML, ICLR, ACL, CVPR, AAAI, LNCS, PMLR), thèse, présentation, lettre. Les kits officiels se téléchargent à la demande.</li>
 <li><strong>Importer un modèle</strong> depuis un lien, une archive ou un dossier. Les problèmes sont signalés, sans jamais bloquer l’import.</li>
@@ -56,7 +63,7 @@ import { RELEASES, release } from '../../lib/site';
 <li>Les archives importées ne peuvent plus écrire en dehors du dossier du projet.</li>
 </ul>
 </Release>
-<Release tag="v0.3.4" index={4} lang="fr">
+<Release tag="v0.3.4" index={5} lang="fr">
 <ul>
 <li><strong>Première version publique</strong> : Overdesk se télécharge librement pour Windows, macOS et Linux, et se met ensuite à jour tout seul.</li>
 <li><strong>Les mises à jour fonctionnent sans compte GitHub</strong> : « Rechercher une mise à jour » ne demande plus de connecter GitHub.</li>
@@ -65,7 +72,7 @@ import { RELEASES, release } from '../../lib/site';
 <li>Si GitHub refuse l’accès à un projet précis alors que votre compte est connecté, Overdesk le dit clairement au lieu de vous demander de vous reconnecter.</li>
 </ul>
 </Release>
-<Release tag="v0.3.0" index={5} lang="fr">
+<Release tag="v0.3.0" index={6} lang="fr">
 <ul>
 <li><strong>Marquer une version</strong> : donnez un nom à l’état du document que vous envoyez (« Soumission ICML », « Retour du directeur »…). Les versions marquées se retrouvent dans Activité, chez tous les co-auteurs.</li>
 <li><strong>Publier une version</strong> : le PDF de la version est joint au projet, privé par défaut, pour les seuls co-auteurs. Si vous l’acceptez explicitement, un lien public permet de lire le PDF dans n’importe quel navigateur, téléphone compris. « Retirer la publication » le supprime.</li>
