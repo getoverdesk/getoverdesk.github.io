@@ -329,6 +329,8 @@ a.tag:hover{background:var(--mist-2)}
 .os-file span{display:block;color:var(--graphite);font-size:.9375rem}
 .os-file .ext{font-family:var(--mono);font-size:.8125rem;color:var(--ink);background:var(--mist);padding:.35em .7em;border-radius:6px}
 .os-file:first-child{border-color:var(--ink)}
+.os-note{margin:2px 4px 0;font-size:.875rem;color:var(--graphite)}
+.os-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.os{grid-template-columns:1fr}.os[data-current]{padding-left:20px}}
 .callout{padding:24px 28px;border-radius:var(--r-md);background:var(--mist)}
 .callout p{color:var(--graphite)}
